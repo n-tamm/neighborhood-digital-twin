@@ -1,27 +1,18 @@
 # `neighborhood_twin` package
 
-Current and planned module boundaries:
+The notebooks call these modules to build tables, fit models, and validate releases. Keeping
+that logic in the package lets the notebooks focus on job parameters, inputs, and publication.
 
-- `data`: implemented source catalog, acquisition, manifests, ACS requests, and Databricks bronze helpers;
-- `validate`: implemented persisted bronze profiling for schema, grain, ranges, uniqueness, parseability, source lineage, and FHFA-to-ACS tract coverage;
-- `geography`: implemented 2010-to-2020 tract relationship transforms, mapping classifications,
-  conservative stability flags, and quality checks; geometry, adjacency, canonical tracts, and
-  regional membership remain next;
-- `transform`: implemented latest-snapshot selection, bronze-to-silver normalization,
-  executable schema and reconciliation checks, and publication for FHFA, normalized ACS,
-  the ACS dictionary, and the generated wide ACS table;
-- `features`: point-in-time feature and target construction;
-- `models`: baselines, candidate forecasters, calibration, and model persistence;
-- `representations`: PCA or other representations, analogue search, and optional clustering;
-- `analogue_serving_retrieval`: exact indexed current-neighborhood analogue retrieval and
-  candidate-pruning diagnostics;
-- `analogue_serving`: implemented versioned application tables, availability states, release
-  lineage, and publication gates for current historical analogues;
-- `analogue_serving_enrichment`: deterministic match explanations and aligned historical paths;
-- `similarity_visuals`: governed figure identities and publication validators;
-- `simulation`: scenario definitions, support checks, and distribution generation;
-- `evaluation`: backtesting, metrics, slices, ablations, and visual diagnostics;
-- `app_data`: serving-bundle construction and contract validation;
-- `common`: shared configuration, logging, hashing, and identifiers.
+| Area | Modules and responsibilities |
+| --- | --- |
+| Acquisition and source quality | [`data/`](data/) owns request definitions, immutable snapshots, manifests, and bronze writes. [`validate.py`](validate.py) profiles source coverage and integrity. |
+| Clean sources and tract geography | [`transform.py`](transform.py) builds normalized FHFA and ACS tables. [`geography.py`](geography.py), [`connecticut.py`](connecticut.py), [`canonical.py`](canonical.py), and [`geography_hierarchy.py`](geography_hierarchy.py) handle tract vintages, identifiers, map geometry, and the geography hierarchy. |
+| Gold and point-in-time data | [`products.py`](products.py) builds current profiles. [`historical.py`](historical.py) builds tract-year states and targets. [`model_readiness.py`](model_readiness.py) builds features, temporal splits, geographic holdouts, and the modeling panel. |
+| EDA and metadata | [`exploration.py`](exploration.py) and [`visual_exploration.py`](visual_exploration.py) build analysis tables. [`metadata.py`](metadata.py) applies Unity Catalog descriptions and column comments. |
+| Forecasting | [`forecasting.py`](forecasting.py) defines features, baselines, and supervised development models. [`forecast_finalization.py`](forecast_finalization.py), [`forecast_release.py`](forecast_release.py), and [`forecast_serving.py`](forecast_serving.py) handle frozen model evaluation, interval calibration, and publishing. |
+| Historical matching | [`similarity.py`](similarity.py) provides the current-state baseline. [`historical_analogues.py`](historical_analogues.py) implements the time-safe comparison. The audit, stability, selection, and retrieval modules covered in the [similarity guide](../../docs/similarity/README.md) compare representations and search methods. |
+| Historical matches in the app | [`analogue_serving_retrieval.py`](analogue_serving_retrieval.py) runs exact KD-tree retrieval. [`analogue_serving.py`](analogue_serving.py) builds the release, [`analogue_serving_enrichment.py`](analogue_serving_enrichment.py) adds explanations and observed paths, and [`similarity_visuals.py`](similarity_visuals.py) validates the presentation inputs. |
 
-Dependencies should move in one direction: source and geography modules feed features; features feed models and representations; those outputs feed simulation and application exports. The Streamlit app should not import acquisition or training code. The first implemented `data` package keeps engine-neutral source logic separate from the small Spark-specific adapter so most behavior can be tested without Databricks.
+The [Streamlit app](../../app/README.md) consumes published tables through its own read-only
+repository. Start with the [data guide](../../docs/data/README.md) for table grain and field
+definitions and the [runbook](../../docs/PIPELINE_RUN_ORDER.md) for the job sequence.

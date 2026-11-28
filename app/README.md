@@ -23,10 +23,10 @@ submitted address is sent to Census only for that lookup and is not written to p
 successful match adds a recognizable incorporated place, census-designated place, or county
 subdivision label when Census returns one.
 
-The analogue experience layers numbered points over actual matched-tract polygons: points remain
-visible at the national extent, while boundaries become useful after zooming. Its selectable
-county table is the single detailed-match control, so persistent table selection cannot conflict
-with a second dropdown.
+The analogue map opens on the contiguous U.S. or the selected tract's region in Alaska,
+Hawaii, or Puerto Rico. Numbered points show matches at a broad scale, and the simplified tract
+outlines become visible as you zoom in. Select a row in the ranked match table to inspect its
+explanation and observed path.
 
 The Data Science Results tab is a self-contained walkthrough of the implemented pipeline,
 forecast, and similarity evidence. Its forecast section compares the two supervised models with
@@ -107,8 +107,8 @@ until access is explicitly granted after live validation.
   state browser is loaded only when the user switches away from the default neighborhood map.
 - Address lookup is optional, live-mode only, and calls the public Census Geocoder on submission.
   It does not create a project record or make the entered address a modeling feature.
-- The Data Science Results tab is explanatory. Its bundled figures are immutable copies of governed
-  builds; the app does not recalculate evaluation metrics or select models at runtime.
+- The Data Science Results tab shows reviewed figures built from governed evaluation outputs.
+  Its captions explain metrics and link the results to the methods used in the app.
 
 The implementation and interpretation details are in
 [the application documentation](../docs/application/README.md).
