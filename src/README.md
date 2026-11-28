@@ -1,7 +1,8 @@
 # Source Code
 
-Reusable project logic lives under `src/neighborhood_twin/`. The source layout prevents accidental imports from the repository root and encourages notebooks, tests, scripts, and the application to use the same package.
+Reusable pipeline and modeling logic lives under `src/neighborhood_twin/`. The source layout
+makes notebooks and tests import the installed package. The app reads published serving tables
+through its own data layer.
 
-The package will be built in vertical slices. A folder is added when its first tested module is implemented, not merely to make the tree look complete.
-
-See [neighborhood_twin/README.md](neighborhood_twin/README.md) for the planned module boundaries.
+Start with the [package map](neighborhood_twin/README.md) to find the modules that implement each
+stage. The [pipeline runbook](../docs/PIPELINE_RUN_ORDER.md) shows which Databricks jobs call them.

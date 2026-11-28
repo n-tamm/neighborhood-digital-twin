@@ -24,6 +24,6 @@ The [project charter](../PROJECT_CHARTER.md), [roadmap](../ROADMAP.md), and [dat
 
 Keep documentation close to the code or decision it explains. Add a separate contract, configuration, operations, or reference folder only when real implementation produces several files with that distinct purpose.
 
-Application documentation distinguishes the working profile and historical-analogue experience
-from forecast, scenario, and AI capabilities that remain planned. Update it whenever an approved
-serving contract changes what the live interface can deliver.
+Application documentation covers the live profile, observed history, historical matches, and
+one- and three-year forecasts. The implementation guides also record planned work. Update the
+application guide when a change affects what users can see or how they interpret it.

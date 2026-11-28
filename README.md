@@ -9,6 +9,10 @@ is the longitudinal data system and the models behind it: tract-level data integ
 time-aware forecasting, uncertainty estimation, geographic evaluation, and historical analogue
 retrieval. The application is where those pieces come together in a form people can explore.
 
+[Run the app locally](#2-run-the-application-locally) ·
+[Reproduce results in Databricks](#4-reproduce-the-current-eda-model-results-and-figures) ·
+[Find the public data](DATA_SOURCES.md) · [Browse the documentation](docs/README.md)
+
 > **Project status:** Shared Databricks pipelines populate separate bronze, silver, gold, model,
 > evaluation, serving, and quality schemas. The data covers national FHFA tract HPI through 2025,
 > 2010-2024 ACS history for the 50 states and Washington, D.C., governed Census geography, and
@@ -17,7 +21,7 @@ retrieval. The application is where those pieces come together in a form people 
 > one and three years with model-specific calibrated intervals. Simple trends remain evaluation
 > baselines rather than replacing either supervised model. Similarity uses weighted standardized matching with ten
 > distinct historical communities and exact KD-tree batch retrieval. Current work is application
-> review, dependent similarity refresh, report integration, and final deployment polish.
+> review and report integration.
 
 ## What the implemented product does
 
@@ -111,11 +115,10 @@ flowchart TB
     class B,S,G,EDA,FDEV,FFINAL,FGATE,FFIG,FSERVE,SIM,SEVAL,SSERVE,SFIG,MLF,EV,META,APP,USER implemented;
 ```
 
-The diagram shows implemented paths only. Forecast and similarity work publish to dedicated model,
-evaluation, and serving schemas before the application can read them. Jobs 605 and 701 are
-important product boundaries: a finalized forecast can remain in evaluation without being
-approved for the app. Quality checks run throughout the pipeline, while job 900 reapplies table
-and column metadata after schema-overwriting jobs.
+Forecast and similarity jobs write to dedicated model, evaluation, and serving schemas. Job 605
+records evaluation warnings for each model and horizon. Job 701 publishes both model outputs
+where valid inputs are available and activates the release after checking the serving tables.
+Job 900 reapplies table and column metadata after schema-overwriting jobs.
 
 Databricks Free Edition is the shared environment for source snapshots, Delta tables,
 transformations, MLflow experiments, figures, and the primary private Streamlit application.
@@ -163,12 +166,12 @@ tract observations and overlapping ACS releases.
 | [PROJECT_CHARTER.md](PROJECT_CHARTER.md) | Canonical scope, research questions, non-goals, and definition of success |
 | [ROADMAP.md](ROADMAP.md) | Twelve-week delivery plan, decision gates, and team ownership options |
 | [docs/](docs/) | Architecture, domain-specific EDA and model documentation, run order, implementation plan, and one reference document per data table |
-| [data/](data/) | Local-only raw, interim, processed, and demonstration data zones |
+| [data/](data/) | Tracked table samples and documentation for local data storage |
 | [notebooks/](notebooks/) | Numbered exploration and communication notebooks; reusable logic belongs in `src/` |
-| [src/](src/) | Reusable acquisition, validation, geography, feature, modeling, simulation, and export code |
-| [tests/](tests/) | Unit, contract, integration, regression, and application smoke tests |
+| [src/](src/) | Reusable acquisition, validation, geography, feature, modeling, and serving code |
+| [tests/](tests/) | Unit tests, table contracts, regression cases, and app smoke tests |
 | [app/](app/) | Streamlit entry point, pages, components, and static assets |
-| [reports/](reports/) | Written deliverables and code-generated figures and tables |
+| [reports/](reports/) | Figure guides, report materials, and the AI usage appendix |
 
 This layout stays intentionally small. A new folder should appear only when working code or a required deliverable has a clear need for it.
 
@@ -200,15 +203,18 @@ The repository has two execution environments:
 - **Databricks serverless jobs** run acquisition, ETL, validation, modeling, MLflow tracking, and
   figure generation against the shared Unity Catalog tables.
 
-The Streamlit application is implemented with current neighborhood profiles, observed FHFA
-history, the validated historical-analogue release, and a quality-gated one-year forecast release.
-The three-year horizon remains explicit but unavailable because it failed its locked test.
-Scenario sensitivity is not implemented.
+The live Streamlit application serves current profiles, observed FHFA history, historical
+analogues, and both forecast models at one and three years where tract data supports them.
+The local sample runs with one real tract and a small set of historical data.
 
 ### Prerequisites
 
-- Git and access to this repository;
-- Python 3.11, which is the version used by CI (`pyproject.toml` also permits Python 3.12);
+- Git and access to this repository.
+- Python 3.11 or 3.12. CI uses 3.11. If you have 3.12, use it in the environment-creation
+  command below.
+
+For the shared Databricks workflows, also have:
+
 - Databricks CLI version `0.218.0` or newer, as enforced by `databricks.yml`;
 - membership in the shared Databricks workspace with access to the `workspace` Unity Catalog
   catalog and serverless jobs; and
@@ -223,7 +229,7 @@ Run every command below from the repository root.
 PowerShell:
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/n-tamm/neighborhood_digital_twin.git neighborhood-digital-twin
 Set-Location neighborhood-digital-twin
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -237,7 +243,7 @@ python -m pytest
 macOS or Linux:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/n-tamm/neighborhood_digital_twin.git neighborhood-digital-twin
 cd neighborhood-digital-twin
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -307,50 +313,19 @@ workspace access.
 
 ### 4. Reproduce the current EDA, model results, and figures
 
-The following sequence assumes the shared bronze, silver, gold, and model-readiness tables already
-exist and have passed their quality checks. It reproduces the implemented report inputs without
-rerunning source acquisition:
+These jobs assume the shared bronze, silver, gold, and model-readiness tables already exist.
+Use the [run-order guide](docs/PIPELINE_RUN_ORDER.md#current-normal-workflow) to select the
+sequence for the result you need. The [figure guides](reports/README.md) list the source
+builds, generating code, and export instructions for the figures used in the project.
+
+For example, to regenerate the final forecast figures from the existing evaluated model outputs:
 
 ```powershell
-# Rebuild governed readiness summaries and the 12 EDA figures.
-databricks bundle run data_readiness_eda --profile neighborhood-twin -t team
-databricks bundle run visual_eda --profile neighborhood-twin -t team
-
-# Refit the development baselines and publish validation-only outputs.
-databricks bundle run forecast_baselines --profile neighborhood-twin -t team
-databricks bundle run similarity_baselines --profile neighborhood-twin -t team
-databricks bundle run historical_analogue_baseline --profile neighborhood-twin -t team
-databricks bundle run historical_analogue_audit --profile neighborhood-twin -t team
-databricks bundle run historical_analogue_selection --profile neighborhood-twin -t team
-databricks bundle run current_analogue_retrieval --profile neighborhood-twin -t team
-databricks bundle run scalable_analogue_retrieval --profile neighborhood-twin -t team
-databricks bundle run analogue_tree_retrieval --profile neighborhood-twin -t team
-databricks bundle run analogue_serving_products --profile neighborhood-twin -t team
-
-# Render the 7 model-evaluation figures from the two completed model runs.
-databricks bundle run model_evaluation_figures --profile neighborhood-twin -t team
-
-# After both supervised specifications are frozen, calibrate, evaluate, visualize, and serve.
-databricks bundle run forecast_finalization --profile neighborhood-twin -t team
-databricks bundle run forecast_release_gate --profile neighborhood-twin -t team
 databricks bundle run forecast_final_evaluation_figures --profile neighborhood-twin -t team
-databricks bundle run forecast_serving_products --profile neighborhood-twin -t team
-
-# Render the reviewed 5-figure similarity package and standup walkthrough inputs.
-databricks bundle run similarity_communication_figures --profile neighborhood-twin -t team
-
-# Reapply descriptions and column comments after table-overwriting jobs.
-databricks bundle run table_metadata_pipeline --profile neighborhood-twin -t team
 ```
 
-The forecast and current-state similarity jobs are independent after their upstream tables exist.
-The historical analogue job waits for model readiness and the forecast comparators. The evaluation
-figure job currently waits for forecast and current-state similarity. Job 800 reads the approved
-analogue audit, selection, exact-retrieval, and serving outputs; it does not retrain the method.
-Jobs 500-604 are development or similarity-evaluation workflows. Job 504 scores the frozen linear
-and boosted-tree specifications at both horizons after their settings and the interval method are
-fixed. Jobs 605, 606, and 701 read those outputs; they do not retune a model, substitute a trend,
-or suppress a weak result.
+This uses the existing finalization and evaluation outputs from jobs 504 and 605. For a
+workspace without project tables, follow the source and geography setup in the run-order guide.
 
 ### 5. Run only the stage affected by a change
 
@@ -362,7 +337,8 @@ pipeline:
 | Documentation or local unit-test change | No Databricks job |
 | EDA summary or figure code | `data_readiness_eda`, `visual_eda`, then `table_metadata_pipeline` |
 | Forecast development code | `forecast_baselines`, `model_evaluation_figures`, then `table_metadata_pipeline` |
-| Frozen forecast model, packaging, or figure contract | `forecast_finalization`, `forecast_release_gate`, `forecast_final_evaluation_figures`, `forecast_serving_products`, then `table_metadata_pipeline` |
+| Final forecast figure code | `forecast_final_evaluation_figures` using the existing evaluation outputs, then `table_metadata_pipeline` |
+| Frozen forecast build or serving contract | Follow jobs 504, 605, 606, 701, and 900 as applicable in the run-order guide |
 | Current-state similarity code | `similarity_baselines`, `model_evaluation_figures`, then `table_metadata_pipeline` |
 | Historical analogue code | `historical_analogue_baseline`, then `table_metadata_pipeline` |
 | Approved current-analogue serving release | `analogue_serving_products`, then `table_metadata_pipeline` |
@@ -405,13 +381,16 @@ figures and standup sequence are in the
 
 ### Dependencies
 
-The dependency declarations follow the two execution environments:
+Each environment has its own dependency declaration:
 
-- [pyproject.toml](pyproject.toml) is authoritative for the local package and development tools.
-  `python -m pip install -e ".[dev]"` installs only what the local checks require.
+- [pyproject.toml](pyproject.toml) defines the local package, test tools, app dependencies, and
+  the `local-forecast` extra for the exploratory notebook. Use `.[dev,app]` for the full local
+  checks, including app tests.
 - [databricks.yml](databricks.yml) is authoritative for Databricks serverless job dependencies. It
   pins the job-specific GIS and plotting libraries (`pyshp`, `shapely`, and `matplotlib`), while
   the serverless runtime supplies Spark, Spark ML, MLflow, and its standard data libraries.
+- [app/requirements.txt](app/requirements.txt) defines the dependencies installed by Databricks
+  Apps for the hosted Streamlit interface.
 
 Do not add a library simply because it might be useful later. A new local import must be declared
 in `pyproject.toml`; a Databricks-only dependency must be added to the relevant bundle environment.

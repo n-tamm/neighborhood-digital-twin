@@ -280,7 +280,12 @@ def build_serving_availability_frame(
     eligible_queries: Any,
     release: AnalogueServingRelease,
 ) -> Any:
-    """Publish one explicit availability or unavailability state per tract and horizon."""
+    """Build one availability record for every current tract and release horizon.
+
+    Join the profile universe to the eligible query keys using the canonical GEOID and
+    horizon. The result keeps ineligible tracts and gives the app a coverage reason for
+    each. The release job owns publication.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 
@@ -392,7 +397,15 @@ def validate_serving_outputs(
     availability: Any,
     release: AnalogueServingRelease,
 ) -> dict[str, int]:
-    """Reconcile release lineage, keys, safety rules, coverage, and expected table grains."""
+    """Check analogue match, summary, and availability frames before release.
+
+    Each available tract and horizon must have a summary and a complete list of
+    distinct candidate tracts. Candidate outcomes must be known by the query year,
+    and the query tract and locked-test candidates must be excluded.
+
+    Return the reconciled row counts. Raise RuntimeError when the release IDs, keys,
+    ranks, or time-safety checks fail.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 

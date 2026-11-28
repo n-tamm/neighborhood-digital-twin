@@ -20,6 +20,19 @@ The project is designed so contributors can own meaningful work without creating
 - Add a new folder only when working code or a required deliverable no longer fits an existing location.
 - Do not commit raw data, secrets, local experiment stores, or machine-specific paths.
 
+## Function docstrings
+
+- Give each function and helper a docstring that states what a caller can expect. One sentence
+  is enough when the inputs and output are clear from the signature.
+- For pipeline, model, and repository functions, document the details a caller needs to use them
+  safely. This includes units, table grain and keys, required input alignment, mutation or writes,
+  and common failure or empty-result cases. Use `Args`, `Returns`, and `Raises` sections where
+  they help.
+- Use code comments to explain why a rule matters, such as a cutoff that prevents time leakage.
+  Let the code describe routine operations.
+- Start a Databricks notebook with its purpose, required tables, and outputs. State which outputs
+  it writes and link to the job in the runbook when a notebook is part of a shared workflow.
+
 ## Pull request expectations
 
 A focused change should include:
@@ -49,7 +62,7 @@ Ordinary use of an installed library does not require a source comment. The libr
 ## Commit and merge practice
 
 - Keep commits focused and written in plain language.
-- Main branch is protected and changes must be feature branches with a MR to main on GitHub.
+- Open a GitHub pull request from the feature branch to the protected `main` branch.
 - Do not add co-author metadata for automated tools. Use the disclaimer process where needed.
 - Do not rewrite shared history without team agreement.
 - Merge to `main` only after the branch checks pass and the change is ready for the rest of the team.

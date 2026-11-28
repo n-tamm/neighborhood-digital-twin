@@ -375,7 +375,16 @@ def build_analogue_selection_run(
     run_id: str | None = None,
     built_at_utc: str | None = None,
 ) -> AnalogueSelectionRun:
-    """Run expanded validation with distinct physical candidates and coverage evidence."""
+    """Compare weighted standardized and PCA retrieval on the same validation queries.
+
+    Supply the tract-origin-horizon modeling panel and development forecast predictions
+    on the same grain. Query sampling covers time, geography, and housing strata.
+    Each top-k list contains distinct physical tracts and uses candidate outcomes
+    already observed by the query year.
+
+    Return ranked matches, analogue estimates, summary and scorecard frames, and
+    sample coverage for reviewing the representation choice.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 

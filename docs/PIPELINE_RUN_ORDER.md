@@ -161,6 +161,18 @@ The national 2010-2024 ACS backfill is already complete. Do **not** begin an ord
 session with jobs 100-104. Start at the first stage whose code or input changed and continue only
 through its downstream consumers.
 
+### Rebuild the EDA figures
+
+With current silver and gold tables, job 400 rebuilds the readiness summaries and job 401
+publishes the EDA figures. The [EDA figure guide](../reports/EDA_FIGURES.md) records the current
+build and export commands.
+
+```powershell
+databricks bundle run data_readiness_eda --profile neighborhood-twin -t team
+databricks bundle run visual_eda --profile neighborhood-twin -t team
+databricks bundle run table_metadata_pipeline --profile neighborhood-twin -t team
+```
+
 ### Model-readiness code or split change
 
 ```powershell
@@ -303,6 +315,24 @@ The current reviewed job-800 run is `887982270644008`. It completed in 61 second
 build `20261121T204510966976Z` with five manifest rows. Job 900 run `477954237899280` then
 reapplied metadata. The current build and its source lineage are documented in
 `reports/SIMILARITY_FIGURES.md`.
+
+### Reproduce the frozen forecast outputs
+
+With the current model-ready panel and the reviewed job 500 scorecard, use this sequence for a
+coordinated rebuild of the final forecast evaluation and serving release. Jobs 606 and 701
+both read the output of job 605. Job 606 can run on its own for a figure-only change.
+
+```powershell
+databricks bundle run forecast_finalization --profile neighborhood-twin -t team
+databricks bundle run forecast_release_gate --profile neighborhood-twin -t team
+databricks bundle run forecast_final_evaluation_figures --profile neighborhood-twin -t team
+databricks bundle run forecast_serving_products --profile neighborhood-twin -t team
+databricks bundle run table_metadata_pipeline --profile neighborhood-twin -t team
+```
+
+For the similarity presentation package, run `similarity_communication_figures` after the
+serving, selection, audit, and exact-tree outputs are current. See the
+[similarity figure guide](../reports/SIMILARITY_FIGURES.md) for its inputs and export commands.
 
 ### Find the MLflow experiments
 

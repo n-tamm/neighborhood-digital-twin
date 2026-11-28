@@ -106,7 +106,13 @@ def build_serving_forecasts(
     evaluation_thresholds: Any,
     release: ForecastServingRelease,
 ) -> Any:
-    """Publish both supervised-model forecasts with their evaluation status."""
+    """Build one app forecast row per tract, horizon, and supervised model.
+
+    Supply current predictions and their calibrated bounds from the release's
+    finalization run. Join model and horizon evaluation metrics and tract labels.
+    Keep the forecasts with evaluation warnings and attach the release lineage.
+    The release job validates and writes the result.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 
@@ -210,7 +216,12 @@ def build_forecast_availability(
     evaluation_thresholds: Any,
     release: ForecastServingRelease,
 ) -> Any:
-    """Create one explicit availability row for every current tract and horizon."""
+    """Build one availability record per current tract and release horizon.
+
+    Availability means both supervised model rows exist. Evaluation status is recorded
+    separately. Tracts without published rows remain in the frame with a reason code
+    the app can combine with observed data coverage.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 
@@ -283,7 +294,12 @@ def validate_forecast_serving_outputs(
     evaluation_thresholds: Any,
     release: ForecastServingRelease,
 ) -> dict[str, int]:
-    """Validate lineage, key uniqueness, interval ordering, and coverage reconciliation."""
+    """Reconcile current forecasts, availability, and model evaluation before activation.
+
+    The forecast grain is tract, horizon, and model. The availability grain is tract
+    and horizon. Check that the release lineage, model pairs, interval ordering, and
+    availability counts agree. Return the counts used by the publishing job.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 

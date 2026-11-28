@@ -43,7 +43,15 @@ def availability_details(
     *,
     product: Literal["forecast", "analogue"],
 ) -> list[str]:
-    """Explain a missing result using the release year and verified tract evidence."""
+    """Turn a release status and tract coverage checks into user-facing explanations.
+
+    Read usable FHFA index observations for the release's starting year. Treat missing
+    estimates in the current Census profile as separate evidence. The current profile
+    and the information available to a model at scoring time can differ.
+
+    A missing or unfamiliar status gets a plain-language fallback. The returned strings
+    are display text and leave the release's original availability record intact.
+    """
 
     if reason is None or pd.isna(reason):
         return ["The current release has no coverage record for this tract and time horizon."]

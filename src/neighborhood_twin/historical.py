@@ -717,7 +717,15 @@ def prepare_historical_build(
     horizons: tuple[int, ...] = DEFAULT_FORECAST_HORIZONS,
     built_at: datetime | None = None,
 ) -> HistoricalBuild:
-    """Build and validate historical tract coverage, state, and target products."""
+    """Align historical ACS and FHFA to canonical tract IDs and build forecast targets.
+
+    Read the silver sources, tract relationships, Connecticut bridge, and tract hierarchy.
+    Return coverage and state tables plus one target row per usable FHFA origin and
+    configured horizon. A target is cumulative log HPI change and remains unobserved
+    when the ending index is missing. The build carries quality checks for publication.
+
+    Raise ValueError for unsupported horizon settings or a missing input table.
+    """
 
     horizons = validate_forecast_horizons(horizons)
     required = {
