@@ -97,7 +97,13 @@ def validate_tree_inputs(
     *,
     top_k: int,
 ) -> None:
-    """Validate aligned, finite vector and identifier arrays before index construction."""
+    """Check the matrices and identifiers expected by exact retrieval.
+
+    Candidate rows represent historical tract-year states. Query rows represent
+    neighborhoods to match. Each identifier array must follow its matrix's row order,
+    and both matrices must have the same number of features and finite values.
+    Raise ValueError for an invalid shape, alignment, or insufficient row count.
+    """
 
     if candidate_vectors.ndim != 2 or query_vectors.ndim != 2:
         raise ValueError("candidate_vectors and query_vectors must be two-dimensional")
@@ -172,7 +178,29 @@ def rank_distinct_kd_tree_neighbors(
     top_k: int,
     configuration: KDTreeConfiguration = DEFAULT_KD_TREE_CONFIGURATION,
 ) -> DistinctNeighborResult:
-    """Return the exact top-k distinct tracts while expanding through distance-boundary ties."""
+    """Return the exact top-k distinct historical tracts per query.
+
+    Args:
+        tree: Fitted Euclidean KD-tree over the historical candidate vectors.
+        candidate_geoids: Physical tract IDs in the same row order as the tree.
+        candidate_origin_years: Historical years in the same row order as the tree.
+        query_vectors: Query matrix in the same weighted feature space as the tree.
+        query_geoids: Physical tract IDs in query-matrix row order.
+        top_k: Number of distinct candidate tracts to return per query.
+        configuration: Initial search size, expansion factor, and tie tolerance.
+
+    Returns:
+        Candidate row indices and distances in arrays shaped (queries, top_k),
+        plus counts of retrieved states and expansions for each query.
+
+    Each query excludes its own tract. The function keeps one historical year per
+    candidate tract, preferring shorter distances and then newer years at a tie.
+    It expands the search until all candidates at the cutoff can be ranked.
+
+    Raises:
+        ValueError: If the inputs fail shape or configuration checks, or the tree
+            cannot supply top_k distinct tracts after excluding the query tract.
+    """
 
     validate_tree_configuration(configuration, top_k=top_k)
     candidate_count = len(candidate_geoids)

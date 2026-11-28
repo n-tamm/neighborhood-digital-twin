@@ -108,7 +108,24 @@ def acquire_http_snapshot(
     chunk_size: int = 1024 * 1024,
     opener: Callable[..., Any] = urlopen,
 ) -> SourceManifest:
-    """Download, validate, hash, and immutably place one raw source object."""
+    """Validate and register a streamed download as a raw source snapshot.
+
+    Args:
+        request: Source metadata, request URL, and expected response constraints.
+        destination_root: Directory that will contain the bronze and staging folders.
+        retrieved_at: Timezone-aware retrieval time. Defaults to the current UTC time.
+        timeout_seconds: Timeout passed to the HTTP opener.
+        chunk_size: Number of bytes requested per read.
+        opener: HTTP opener that can be injected for tests.
+
+    Returns:
+        A manifest with a redacted endpoint and the content hash. The snapshot is
+        stored under its source, retrieval date, and hash, with a manifest sidecar.
+
+    Raises:
+        ValueError: If the supplied retrieval time lacks a timezone.
+        AcquisitionError: If the response fails a source validation check.
+    """
 
     retrieved_at = retrieved_at or datetime.now(timezone.utc)  # noqa: UP017
     if retrieved_at.tzinfo is None:
@@ -199,7 +216,13 @@ def register_existing_snapshot(
     retrieved_at: datetime | None = None,
     chunk_size: int = 1024 * 1024,
 ) -> SourceManifest:
-    """Hash and register a manually uploaded source when direct HTTP access is blocked."""
+    """Register a locally available source using the same snapshot layout as a download.
+
+    Hash the original file, copy it into bronze when needed, and write a manifest
+    sidecar that records the manual-upload method. The original file stays in place.
+    Raise FileNotFoundError for an absent source and AcquisitionError when the upload
+    fails the minimum-size check.
+    """
 
     retrieved_at = retrieved_at or datetime.now(timezone.utc)  # noqa: UP017
     if retrieved_at.tzinfo is None:

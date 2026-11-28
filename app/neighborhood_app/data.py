@@ -164,6 +164,8 @@ class DatabricksSqlExecutor:
     """Read-only Databricks SQL executor using the app service principal when deployed."""
 
     def __init__(self, warehouse_id: str) -> None:
+        """Keep the warehouse ID for connections opened on demand."""
+
         self._warehouse_id = warehouse_id
 
     def fetch_frame(
@@ -177,7 +179,13 @@ class DatabricksSqlExecutor:
         self,
         queries: Sequence[tuple[str, Mapping[str, Any] | None]],
     ) -> list[pd.DataFrame]:
-        """Execute a query group on one connection to avoid repeated startup latency."""
+        """Execute parameterized SELECT statements on one warehouse connection.
+
+        Each query is a SQL statement and a mapping of bound parameters. Return a DataFrame
+        in the same order as each input statement. An empty result still has its SQL columns.
+        Authentication comes from the Databricks SDK configuration and errors propagate to
+        the caller.
+        """
 
         from databricks import sql
         from databricks.sdk.core import Config
@@ -208,6 +216,8 @@ class DatabricksNeighborhoodRepository:
     """Application repository that reads only approved serving and compact profile tables."""
 
     def __init__(self, settings: AppSettings, executor: QueryExecutor) -> None:
+        """Validate settings and resolve release IDs used by this repository instance."""
+
         settings.validate()
         self._settings = settings
         self._executor = executor
@@ -215,9 +225,17 @@ class DatabricksNeighborhoodRepository:
         self._forecast_release = self._load_active_forecast_release()
 
     def _table(self, schema: str, table: str) -> str:
+        """Qualify a trusted schema and table name with the configured catalog."""
+
         return f"{self._settings.catalog}.{schema}.{table}"
 
     def _load_active_release(self) -> dict[str, Any]:
+        """Select the newest validated analogue release with all required components.
+
+        Components must share a release ID. Raise RuntimeError if no complete release
+        exists so the app cannot combine partial tables across builds.
+        """
+
         manifest = self._executor.fetch_frame(
             f"""
             SELECT *
@@ -522,7 +540,20 @@ class DatabricksNeighborhoodRepository:
         )
 
     def load_neighborhood(self, geoid_2020: str) -> NeighborhoodData:
-        """Read the selected tract without performing model inference or broad table scans."""
+        """Load one canonical tract and its published evidence.
+
+        Args:
+            geoid_2020: Eleven-digit Census tract GEOID as a string with leading zeros.
+
+        Returns:
+            The current tract profile, display geometry, observed FHFA history, and
+            analogue and forecast evidence keyed to their respective releases. Optional
+            data can be empty, including geometry or rows for an unavailable model horizon.
+
+        Raises:
+            ValueError: If the GEOID is malformed.
+            LookupError: If the current profile query does not return exactly one row.
+        """
 
         if not GEOID_PATTERN.fullmatch(geoid_2020):
             raise ValueError("A census tract GEOID must contain exactly 11 digits.")
@@ -754,6 +785,8 @@ class SampleNeighborhoodRepository:
     """Small, explicit local demonstration repository backed by a public-data fixture."""
 
     def __init__(self, sample_path: Path) -> None:
+        """Read the committed demonstration fixture from a local JSON file."""
+
         payload = json.loads(sample_path.read_text(encoding="utf-8"))
         self._payload = payload
 

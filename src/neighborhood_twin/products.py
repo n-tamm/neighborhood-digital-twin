@@ -356,7 +356,13 @@ def prepare_product_build(
     demo_state_fips: str,
     built_at: datetime | None = None,
 ) -> ProductBuild:
-    """Build a complete current profile and small, explicit downstream cohorts."""
+    """Build one current profile per canonical 2020 tract and derive screening cohorts.
+
+    Join the latest ACS release and available FHFA history from silver. Return the
+    profiles, the forecast and similarity candidate subsets, the demo-state subset,
+    and quality metrics for publication. A candidate flag describes a preliminary
+    screening rule. Actual forecast and match availability comes from the serving jobs.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 

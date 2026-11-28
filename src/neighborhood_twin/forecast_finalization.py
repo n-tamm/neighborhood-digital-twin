@@ -362,7 +362,15 @@ def build_interval_calibration(
     *,
     coverage: float,
 ) -> Any:
-    """Estimate one finite-sample residual interval for each model and horizon."""
+    """Estimate an interval radius per model and horizon from calibration residuals.
+
+    Supply predictions from a single finalization run on the reserved calibration
+    origins. The function uses development-state absolute errors in cumulative log HPI
+    units. `coverage` is a proportion. The result records the adjusted quantile,
+    sample size, interval radius, and run lineage for each model and horizon.
+
+    Raise ValueError if the development states have no calibration residuals.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 
@@ -638,7 +646,25 @@ def build_forecast_finalization_run(
     run_id: str | None = None,
     built_at_utc: str | None = None,
 ) -> ForecastFinalizationRun:
-    """Calibrate and score both frozen supervised models at each horizon."""
+    """Evaluate the frozen supervised models and score the latest origin.
+
+    Args:
+        panel: Spark tract, origin, and horizon panel with the registered features,
+            observed targets where available, and the governed split assignments.
+        validation_scorecard: Development metrics for the chosen model and horizon pairs.
+        specifications: Frozen linear and boosted-tree settings for each horizon.
+        coverage: Nominal interval coverage as a proportion.
+        run_id: Optional run identifier for every returned frame.
+        built_at_utc: Optional UTC build timestamp for the outputs.
+
+    Returns:
+        Selection records, calibration predictions, interval radii, locked-period
+        predictions and scorecard, and current predictions. The job owns publication.
+
+    The calibration split sets interval widths and the later test measures performance.
+    Current scoring refits the same specifications using labels known before the latest
+    forecast origin.
+    """
 
     validate_feature_registry(panel.columns)
     validate_model_specifications(specifications)

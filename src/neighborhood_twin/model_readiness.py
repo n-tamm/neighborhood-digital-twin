@@ -1205,7 +1205,17 @@ def prepare_model_readiness_build(
     geographic_holdout_seed: int = DEFAULT_GEOGRAPHIC_HOLDOUT_SEED,
     built_at: datetime | None = None,
 ) -> ModelReadinessBuild:
-    """Build and validate model features, assignments, panel, and readiness summaries."""
+    """Build point-in-time features and the panel shared by forecasting and matching.
+
+    Read the historical state and target tables from the supplied gold schema.
+    Features are keyed by tract and forecast origin. The split and modeling panel add
+    the horizon. The year mappings define the temporal split for each horizon, and the
+    seed controls deterministic geographic holdouts.
+
+    Return the features, split assignments, modeling panel, coverage summaries, and
+    validation metrics as a single build. The separate publication function checks
+    the metrics before writing any tables.
+    """
 
     if geographic_holdout_seed < 0:
         raise ValueError("Geographic holdout seed must be nonnegative")
@@ -1275,7 +1285,11 @@ def publish_model_readiness_build(
     catalog: str,
     schema: str,
 ) -> tuple[str, ...]:
-    """Publish all model-readiness frames only after hard checks pass."""
+    """Write checked model-readiness frames and return their qualified table names.
+
+    Raise ValueError before the first write if the build contains hard failures.
+    The function overwrites each destination Delta table and its schema.
+    """
 
     failures = hard_failures(build.metrics)
     if failures:

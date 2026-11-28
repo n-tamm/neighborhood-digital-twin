@@ -1336,7 +1336,13 @@ def prepare_silver_build(
     acs_dictionary_table: str = ACS_DICTIONARY_SILVER_TABLE,
     built_at: datetime | None = None,
 ) -> SilverBuild:
-    """Select accepted bronze snapshots, transform them, and validate the result."""
+    """Build typed FHFA and ACS tables from the latest selected bronze snapshots.
+
+    Read FHFA, ACS, and the snapshot manifest from `bronze_schema`, which defaults to
+    `schema`. The resulting build carries the FHFA tract-year table, ACS tract-year
+    and tract-measure tables, a measure dictionary, and quality metrics for the caller
+    to review before publication. Raise ValueError if a required bronze table is absent.
+    """
 
     bronze_schema = bronze_schema or schema
     bronze_fhfa_name = f"{catalog}.{bronze_schema}.bronze_fhfa_tract_hpi"

@@ -731,7 +731,14 @@ def build_forecast_baseline_run(
     built_at_utc: str | None = None,
     reg_param: float = 0.05,
 ) -> ForecastRun:
-    """Build one- and three-year validation predictions without opening locked tests."""
+    """Build development predictions and validation scores for the active horizons.
+
+    The Spark modeling panel must supply the registered features, observed targets,
+    and split assignments. The supervised models fit on eligible prior observations.
+    The returned predictions cover validation rows, and their errors use cumulative
+    log HPI change. The result also carries the scorecard and tree settings selected
+    in training folds.
+    """
 
     from pyspark.sql import functions  # type: ignore[import-not-found]
 
