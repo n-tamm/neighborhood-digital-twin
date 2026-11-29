@@ -41,13 +41,15 @@ def test_figure_specs_have_stable_contiguous_names() -> None:
 
 
 def test_selection_method_validation_requires_governed_comparators() -> None:
-    with pytest.raises(ValueError, match="analogue_inverse_distance_pca"):
+    with pytest.raises(ValueError, match="gradient_boosted_trees"):
         validate_selection_methods(
             [
                 "zero_change",
                 "state_current_trend",
                 "regularized_linear",
+                "analogue_median_weighted_standardized",
                 "analogue_inverse_distance_weighted_standardized",
+                "analogue_inverse_distance_pca",
             ]
         )
 
@@ -105,6 +107,7 @@ def test_manifest_validation_requires_complete_lineage() -> None:
             "similarity_figure_build_id": "build",
             "source_analogue_audit_run_id": "audit",
             "source_analogue_selection_run_id": "selection",
+            "source_forecast_validation_run_id": "forecast",
             "source_analogue_tree_run_id": "tree",
             "source_serving_release_id": "release",
         }

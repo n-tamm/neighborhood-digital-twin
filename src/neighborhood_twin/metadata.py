@@ -1349,6 +1349,10 @@ COMMON_COLUMN_COMMENTS = {
     "source_analogue_selection_run_id": (
         "Job-602 analogue selection run represented by the similarity figure build."
     ),
+    "source_forecast_validation_run_id": (
+        "Job-500 validation run supplying the forecast models and baselines scored on the "
+        "expanded historical analogue queries."
+    ),
     "source_serving_release_id": (
         "Complete schema-1.1 serving release represented by the similarity figure build."
     ),

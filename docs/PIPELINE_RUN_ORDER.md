@@ -303,6 +303,12 @@ The current corrected-lineage release is `analogue-20261121T163609734965Z`. It r
 five table counts and eligibility population while pointing to model-readiness build
 `20261119T161033445114Z` and exact-tree run `344fbe71819f4a779b36701a5fdaf7b8`.
 
+Job 602 scores both supervised forecast models and the zero-change and state-trend baselines
+on the exact same validation queries as the historical analogue estimates. After changing the
+forecast validation run, refresh job 602 and complete any forecast finalization refresh before
+running job 800. The presentation job checks the comparator source run against the finalized
+forecast models' development lineage.
+
 Job 800 reads the approved job-601 stability evidence, job-602 selection scorecard, job-604 scale
 measurements, and latest complete schema-1.1 job-700 release. It publishes five PNGs and one
 current manifest in `neighborhood_twin_evaluation`. The figures explain method flow, stability and
