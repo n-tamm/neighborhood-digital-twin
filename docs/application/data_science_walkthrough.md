@@ -89,8 +89,14 @@ Source lineage:
 
 ## Asset and refresh rule
 
-The deployed copies and reviewed validation extract live in `app/assets/data_science/`. Figures
-are not manually redrawn or edited.
+The deployed copies and reviewed validation extract live in `app/assets/data_science/`. These
+files are part of the Databricks App snapshot. Deploying the app starts that snapshot and leaves
+evaluation and figure generation to their respective jobs.
+
+The earlier analogue chart carried forward a job-602 comparison that omitted the boosted trees.
+The refreshed job requires both supervised models. Job 800 also checks that their validation
+run matches the one recorded with the finalized specifications before producing figures.
+
 When an accepted upstream figure build changes:
 
 1. rerun and validate the appropriate Databricks figure workflow;
@@ -98,6 +104,9 @@ When an accepted upstream figure build changes:
 3. replace only the corresponding application asset with the accepted file;
 4. update the build and run IDs in this document, the report evidence, and the on-page commentary
    if the findings changed; and
-5. rerun application tests and perform a live visual review.
+5. rerun the application tests, compare the packaged files against their accepted sources, and
+   check the active deployment's immutable snapshot after release.
 
-Keeping explicit build IDs prevents the app from mixing a new written claim with an older image.
+For the layout-adjusted interval chart, compare the four displayed values and the hatch against
+the forecast evaluation records. Check the report's embedded figures and tables against the
+same evidence before export.

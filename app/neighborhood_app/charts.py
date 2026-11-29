@@ -191,9 +191,20 @@ def hpi_history_figure(
     *,
     reference_value: float | None = None,
 ) -> go.Figure:
-    """Plot observed FHFA HPI with an optional display-only dollar scale."""
+    """Plot observed FHFA HPI, preserving missing years on both display scales."""
 
-    available = history.loc[history["hpi_available"].fillna(False)].copy()
+    available = history.loc[history["hpi_available"].fillna(False)].sort_values(
+        "observation_year"
+    )
+    display = available.copy()
+    if not available.empty:
+        first_year = int(available["observation_year"].iloc[0])
+        final_year = int(available["observation_year"].iloc[-1])
+        display = (
+            available.set_index("observation_year")
+            .reindex(range(first_year, final_year + 1))
+            .reset_index()
+        )
     figure = go.Figure()
     hovertemplate = "%{x}: HPI %{y:.1f}<extra></extra>"
     customdata = None
@@ -201,13 +212,13 @@ def hpi_history_figure(
     hpi_upper: float | None = None
     value_upper: float | None = None
     if not available.empty and reference_value is not None and reference_value > 0:
-        latest = available.sort_values("observation_year").iloc[-1]
+        latest = available.iloc[-1]
         latest_hpi = float(latest["hpi"])
         latest_year = int(latest["observation_year"])
         if latest_hpi > 0:
             scale = float(reference_value) / latest_hpi
-            available["illustrative_value"] = available["hpi"].astype(float) * scale
-            customdata = available[["illustrative_value"]]
+            display["illustrative_value"] = display["hpi"].astype(float) * scale
+            customdata = display[["illustrative_value"]]
             hovertemplate = (
                 "%{x}: HPI %{y:.1f}<br>"
                 "Illustrative dollar context %{customdata[0]:$,.0f}<extra></extra>"
@@ -215,9 +226,10 @@ def hpi_history_figure(
             hpi_upper = float(available["hpi"].max()) * 1.08
             value_upper = hpi_upper * scale
     figure.add_scatter(
-        x=available["observation_year"],
-        y=available["hpi"],
+        x=display["observation_year"],
+        y=display["hpi"],
         mode="lines+markers",
+        connectgaps=False,
         line={"color": NAVY, "width": 3},
         marker={"color": TEAL, "size": 7, "line": {"color": SURFACE, "width": 1}},
         customdata=customdata,
@@ -234,10 +246,11 @@ def hpi_history_figure(
     )
     if value_upper is not None and latest_year is not None:
         figure.add_scatter(
-            x=available["observation_year"],
-            y=available["illustrative_value"],
+            x=display["observation_year"],
+            y=display["illustrative_value"],
             yaxis="y2",
             mode="lines",
+            connectgaps=False,
             line={"color": "rgba(0,0,0,0)", "width": 0},
             hoverinfo="skip",
             showlegend=False,
