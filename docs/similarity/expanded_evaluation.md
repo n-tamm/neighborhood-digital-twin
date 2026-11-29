@@ -12,8 +12,9 @@ role is `validation`; the locked temporal tests remain unavailable.
 
 ## Query selection
 
-The eligible population contains validation tract-years that have an observed FHFA target and
-complete predictions from all declared forecast comparators. Queries are grouped by:
+The eligible population contains validation tract-years with an observed FHFA target and an
+out-of-time prediction from each comparator. The comparators are regularized linear regression,
+gradient-boosted trees, state trend, and zero change. Queries are grouped by:
 
 - forecast horizon;
 - forecast-origin year;
@@ -48,8 +49,8 @@ from the same tract.
 
 ## Evaluation evidence
 
-The workflow publishes the same retrieval and outcome metrics used by job 502, but adds scorecard
-slices for:
+The workflow publishes the same retrieval and outcome metrics used by job 502, adds
+gradient-boosted trees to the comparators, and adds scorecard slices for:
 
 - housing-composition band;
 - community-size band; and
@@ -73,7 +74,7 @@ Job 602 stops before writing tables if:
 - a query matches itself;
 - a top-ten list repeats a physical candidate tract;
 - weighted and PCA results do not cover identical queries;
-- forecast comparators are incomplete;
+- forecast comparators are incomplete, duplicated, or drawn from multiple validation runs;
 - an available sampling group receives fewer than the requested number of queries; or
 - an eligible housing-composition, community-size, or ACS-uncertainty category has no query; or
 - coverage shares or run lineage do not reconcile.
@@ -90,10 +91,11 @@ Job 602 stops before writing tables if:
 
 ## Current status
 
-The corrected-lineage job-602 refresh succeeded on November 21, 2026. It published 3,560 matches,
-1,246 predictions, four retrieval summaries, 315 scorecard rows, and 77 coverage rows. The sample
-contains 88 one-year and 90 three-year query tract-years. The MLflow run ID is
-`9da77fab59bd41d8b8b602493131a890`.
+The November 29, 2026 job-602 refresh (Databricks run `688164878239239`) published 3,560 matches,
+1,424 predictions, four retrieval summaries, 360 scorecard rows, and 77 coverage rows. The sample
+contains 88 one-year and 90 three-year query tract-years. The selection MLflow run is
+`dfb9b995774247948948882798e37e0c`. All four forecast comparators come from validation run
+`f51ad8ff85c44fe5bbd665b20520f6e4`, whose GBT settings match the finalized specifications.
 
 All hard checks passed: no nonvalidation queries, future candidate outcomes, self-matches,
 incomplete top tens, duplicate physical candidates, or uncovered required categories were found.
@@ -106,10 +108,13 @@ representations: 0.0794 versus 0.0810 at one year and 0.0840 versus 0.0903 at th
 results are mixed and rare categories have very small counts, so this is supporting evidence
 rather than proof that weighted distance is universally more accurate.
 
-The best forecast comparator remains stronger. State-trend MAE is 0.0689 at one year and 0.0623 at
-three years; regularized-linear MAE is 0.0729 and 0.0950 respectively. This confirms the intended
-product design: the approved forecast provides the main numerical estimate, while analogues
-provide interpretable historical examples and a descriptive outcome range.
+Both supervised models and both baselines are compared on exactly the same query tracts and years
+as the analogue estimates. State trend has the lowest MAE at both horizons, at 0.0689 and 0.0623.
+Boosted trees (0.0719 and 0.0783) beat both weighted analogue summaries at both horizons.
+At three years, the inverse-distance estimate (0.0840) beats regularized linear regression
+(0.0950). These results support using analogues to explain what happened in earlier communities
+alongside the supervised forecasts. This validation sample differs from the later-period forecast
+evaluation.
 
 Weighted standardized distance is now the selected application representation. This decision is
 based on the combined evidence: local weight stability, feature-level interpretability, PCA's

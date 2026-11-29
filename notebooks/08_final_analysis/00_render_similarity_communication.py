@@ -527,23 +527,13 @@ for axis, horizon in zip(axes, horizons, strict=True):
     positions = np.arange(len(utility_labels))
     bars = axis.barh(positions, values, color=utility_colors, height=0.64)
     axis.set_yticks(positions, utility_labels)
-    axis.invert_yaxis()
+    axis.set_ylim(len(positions) - 0.5, -0.5)
     axis.set_xlim(0, maximum_error * 1.22)
-    axis.set_xlabel("Mean absolute cumulative log-change error")
+    axis.set_xlabel("Mean absolute error (cumulative log HPI change)")
     count = int(scorecard_pdf.loc[scorecard_pdf["horizon_years"] == horizon, "query_count"].iloc[0])
     axis.set_title(f"{horizon}-year outcomes · {count} validation queries")
     axis.bar_label(bars, fmt="%.3f", padding=5, fontsize=9)
     clean_axis(axis, grid_axis="x")
-    axis.text(
-        0.98,
-        0.03,
-        "Lower is better",
-        transform=axis.transAxes,
-        ha="right",
-        va="bottom",
-        fontsize=9,
-        color=MUTED,
-    )
 figure.suptitle(
     "Forecast and historical analogue error on the same queries",
     fontsize=17,

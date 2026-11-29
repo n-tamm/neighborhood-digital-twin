@@ -240,9 +240,9 @@ show_figure(1)
 # MAGIC 3. **Representation selection:** compare weighted standardized matching with PCA using MAE
 # MAGIC    on the same time-safe queries. The default should be useful and straightforward to
 # MAGIC    explain.
-# MAGIC 4. **Later-outcome utility:** compare MAE, RMSE, and mean error with zero change,
-# MAGIC    state trend, and regularized linear forecasts. Analogues become a primary forecast only
-# MAGIC    if they beat the stronger forecast comparators. They currently do not.
+# MAGIC 4. **Later-outcome utility:** compare analogue errors with both supervised models
+# MAGIC    and the state-trend and zero-change baselines on identical validation queries.
+# MAGIC    Use the scorecard to distinguish historical context from point-forecast accuracy.
 # MAGIC 5. **Production readiness:** measure eligible-tract coverage, unavailable reasons,
 # MAGIC    exact-rank agreement, and query throughput. Results should be exact, scalable, and
 # MAGIC    explicit about unsupported tracts.
@@ -394,7 +394,7 @@ display(
 # MAGIC ## 8. What does one application result look like?
 # MAGIC
 # MAGIC The default example is Oakland County, Michigan, tract `26125144200`. It was selected by a
-# MAGIC declared communication rule: ten three-year matches, ten represented states, complete
+# MAGIC declared communication rule: ten three-year matches across nine states, complete
 # MAGIC annual paths, and no imputed query feature. It is a clear demonstration case, not evidence
 # MAGIC that every tract will have the same quality or geographic diversity.
 # MAGIC

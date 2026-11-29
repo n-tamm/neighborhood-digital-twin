@@ -288,3 +288,13 @@ Deployment `01f1ea768a2c1fb0af89699d34729dd5` updates the release-year explanati
 forecast interval coverage figure. The figure was regenerated from the four records for
 forecast finalization run `29c68a5af1e74daab6e06ff7aa2aa9e9`. The render check confirmed
 that the legend sits above the plot and the bar labels fit inside the plot area.
+
+### Historical analogue results refresh
+
+On November 29, 2026, deployment `01f1ec0afbd517d381ab21ac9645c3f2` updated Data Science Results
+with both supervised models on the historical analogue validation sample. Job 602 scored 88
+one-year and 90 three-year queries with identical tract-year keys and observed outcomes for
+all methods. Job 800 produced the replacement PNG in build `20261129T153738278635Z`. The active
+deployment reports a successful startup, and its chart matches this governed file by checksum.
+The EDA and forecast figures also reconcile to their current build manifests. The layout-adjusted
+forecast interval chart uses the same four records as its governed source.

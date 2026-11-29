@@ -317,10 +317,9 @@ case. It does not fit preprocessing, change feature weights, retrieve matches, o
 tests. Run it after a relevant upstream analytical change or a reviewed visual-design change, then
 run job 900 so the manifest receives its table and column metadata.
 
-The current reviewed job-800 run is `887982270644008`. It completed in 61 seconds and published
-build `20261121T204510966976Z` with five manifest rows. Job 900 run `477954237899280` then
-reapplied metadata. The current build and its source lineage are documented in
-`reports/SIMILARITY_FIGURES.md`.
+The current reviewed job-800 run is `1119453252796932`. It completed in 63 seconds and published
+build `20261129T153738278635Z` with five manifest rows. The current build and its source lineage
+are documented in `reports/SIMILARITY_FIGURES.md`.
 
 ### Reproduce the frozen forecast outputs
 

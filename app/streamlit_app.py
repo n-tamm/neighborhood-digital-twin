@@ -951,9 +951,15 @@ def render_data_science_results() -> None:
         )
         _science_figure(
             "07_analogue_outcome_utility.png",
-            "Analogue outcomes beat zero change, but the strongest forecast comparator performs "
-            "better. That result fixes the product role: analogues provide historical evidence, "
-            "not the primary forecast.",
+            "Both supervised models, the two baselines, and the historical analogue estimates "
+            "are scored on the same validation queries. Boosted trees had lower error than "
+            "both analogue estimates at each horizon. State trend had the lowest error on "
+            "these queries at both horizons. The three-year distance-weighted analogue estimate "
+            "outperformed regularized linear regression on the same sample.",
+        )
+        st.caption(
+            "These are historical analogue validation queries, a different sample from the "
+            "later-period forecast evaluation shown in Forecasting."
         )
         _science_figure(
             "08_current_analogue_coverage.png",

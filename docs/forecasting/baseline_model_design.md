@@ -74,9 +74,10 @@ frozen validation, calibration, and locked-test rows for their intended roles.
 ## Design boundaries
 
 - The GBT search only tunes depth and iteration count. Step size and subsampling remain fixed.
-- The temporal search uses the most recent three eligible folds to bound compute; limited training
-  origins mean the active three-year horizon falls back to the original parameters. Five-year
-  results from earlier runs are excluded from current model comparisons.
+- The temporal search uses up to three eligible folds. The active validation run had three
+  eligible one-year folds and two three-year folds. It selected depth 2 with 50 iterations at
+  one year and depth 4 with 30 iterations at three years. Earlier five-year experiments are
+  outside the current model comparison.
 - A one-year feature-family ablation on the training-only temporal folds found the clearest
   deterioration when HPI history or regional context was removed. It did not justify dropping any
   family; see the [ablation results](gradient_boosted_tree_candidate.md#feature-family-ablation-training-cv).
