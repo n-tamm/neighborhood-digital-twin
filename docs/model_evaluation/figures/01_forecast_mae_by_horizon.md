@@ -15,8 +15,9 @@ log-change error; lower is better.
 
 ## Current result
 
-In the November 7, 2026 validation run, gradient-boosted trees has the lowest MAE at one year
-(0.0707) and three years (0.0721). Earlier five-year results are excluded from active evaluation.
+In the current validation build, gradient-boosted trees has the lowest MAE among the project
+models at one year (0.0733) and three years (0.0807). The regularized-linear values are 0.0766
+and 0.1033. Earlier five-year results are excluded from active evaluation.
 
 ## Interpretation limits
 

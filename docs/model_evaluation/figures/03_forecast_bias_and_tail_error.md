@@ -4,20 +4,22 @@
 
 ## Question
 
-Do the state-trend and regularized-linear methods make systematically signed errors or have large
-misses hidden by their average MAE?
+Do state trend, regularized linear, and gradient-boosted trees make systematically signed errors
+or have large misses hidden by their average MAE?
 
 ## Construction
 
 The left panel shows mean signed annualized error, defined as actual minus predicted change.
 Positive values indicate underprediction. The right panel shows the 90th-percentile absolute error
-on the cumulative log-change scale. Only state trend and regularized linear are shown because they
-are the strongest simple multi-horizon comparator and fitted model in the current run.
+on the cumulative log-change scale. The plot compares state trend and both supervised project
+models at one and three years.
 
 ## Current result
 
-The one-year linear model underpredicts by about 2.74 annualized percentage points on average.
-This is important even though it has the lowest one-year MAE.
+The validation plot shows that the one-year linear model underpredicts by about 3.3 annualized
+percentage points on average and the gradient-boosted tree by about 3.9 points. It also shows
+that the three-year linear model underpredicts by about 2.8 points. Mean signed error is therefore
+a separate diagnostic from MAE.
 
 ## Limits
 

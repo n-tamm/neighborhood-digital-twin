@@ -24,8 +24,8 @@ Both search nationally, but representation choice changes many selected communit
 - Distances are comparable only within one representation.
 - Geographic diversity is descriptive, not proof of match quality.
 - Overlap measures sensitivity to representation choice; it does not say which list is correct.
-- Historical outcome utility, perturbation stability, and structured case review are not yet
-  implemented.
+- Historical outcome utility, perturbation stability, and structured case review are separate
+  later-delivered evidence and are not recalculated by this seven-figure development build.
 
 **Source:** [`similarity_baseline_summary`](../../data/50_evaluation_similarity_baseline_summary.md)
 

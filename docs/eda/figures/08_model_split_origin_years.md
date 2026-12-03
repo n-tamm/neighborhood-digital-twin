@@ -14,12 +14,11 @@ role. It intentionally counts years rather than tract rows.
 
 ## Interpretation
 
-The original figure showed nine one-year training origins, three three-year origins, and only two
-five-year origins under the earlier calendar-decade restriction. That arbitrary restriction has
-since been removed. The durable interpretation remains: longer horizons have fewer independent
-market periods than their row counts suggest, because millions of repeated tract rows add
-cross-sectional detail without creating new historical time periods. A refreshed version of this
-figure should be generated before it is used in the final report.
+The current figure shows ten one-year training origins, six three-year training origins, and three
+five-year training origins. It also shows two validation origins for one- and three-year horizons,
+one calibration origin for each horizon, and one locked-test origin for each horizon. Longer
+horizons have fewer independent market periods than their row counts suggest, because millions of
+repeated tract rows add cross-sectional detail without creating new historical time periods.
 
 Calibration and locked-test cells show reserved data. Their presence in the assignment contract
 does not mean those outcomes were used for model choice. The finalization workflow opened the

@@ -229,7 +229,7 @@ Run every command below from the repository root.
 PowerShell:
 
 ```powershell
-git clone https://github.com/n-tamm/neighborhood_digital_twin.git neighborhood-digital-twin
+git clone https://github.com/n-tamm/neighborhood-digital-twin.git neighborhood-digital-twin
 Set-Location neighborhood-digital-twin
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -243,7 +243,7 @@ python -m pytest
 macOS or Linux:
 
 ```bash
-git clone https://github.com/n-tamm/neighborhood_digital_twin.git neighborhood-digital-twin
+git clone https://github.com/n-tamm/neighborhood-digital-twin.git neighborhood-digital-twin
 cd neighborhood-digital-twin
 python3.11 -m venv .venv
 source .venv/bin/activate

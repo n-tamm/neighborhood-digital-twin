@@ -163,7 +163,7 @@ def housing_mix_figure(profile: Mapping[str, Any]) -> go.Figure:
     figure = go.Figure()
     for label, field, color in zip(labels, fields, colors, strict=True):
         estimate = profile.get(field)
-        if pd.isna(estimate):
+        if estimate is None or pd.isna(estimate):
             continue
         value = float(estimate)
         figure.add_bar(

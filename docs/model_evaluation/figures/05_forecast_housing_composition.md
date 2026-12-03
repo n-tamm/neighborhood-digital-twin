@@ -9,9 +9,10 @@ single-family units?
 
 ## Construction
 
-The grouped bars compare state-trend and regularized-linear MAE across the shared single-family
-housing-share bands: under 25%, 25% to under 50%, 50% to under 75%, 75% or more, and missing when
-present. The view is limited to the primary one-year horizon.
+The grouped bars compare state trend, regularized linear, and gradient-boosted-tree MAE across
+the shared single-family housing-share bands: under 25%, 25% to under 50%, 50% to under 75%, and
+75% or more. The view is limited to the primary one-year horizon. The rendered build has no
+missing-composition band.
 
 ## Interpretation
 

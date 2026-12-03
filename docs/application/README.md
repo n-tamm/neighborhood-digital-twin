@@ -1,9 +1,9 @@
 # Application Documentation
 
 This folder documents the application that is implemented now: current profiles, observed FHFA
-history, a quality-gated one-year forecast, historical analogues, maps, and explicit unavailable
-states. Scenario analysis and an AI question layer are not implemented and are not described as
-current product features.
+history, regularized-linear and gradient-boosted-tree forecasts at one and three years,
+historical analogues, maps, and explicit unavailable states. Scenario analysis and an AI question
+layer are not implemented and are not described as current product features.
 
 Read the files in this order:
 
