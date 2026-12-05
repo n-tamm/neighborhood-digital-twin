@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 
 Plotly figures for the initial Neighborhood Digital Twin application.
 """
@@ -163,7 +163,7 @@ def housing_mix_figure(profile: Mapping[str, Any]) -> go.Figure:
     figure = go.Figure()
     for label, field, color in zip(labels, fields, colors, strict=True):
         estimate = profile.get(field)
-        if pd.isna(estimate):
+        if estimate is None or pd.isna(estimate):
             continue
         value = float(estimate)
         figure.add_bar(

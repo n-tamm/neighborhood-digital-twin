@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 
 Formatting and shared presentation helpers for the Streamlit application.
 """
@@ -73,7 +73,11 @@ def availability_details(
     missing_origin = False
     if reason in known_reasons[product]:
         origin = release.get("serving_as_of_year")
-        if pd.notna(origin) and {"observation_year", "hpi", "hpi_available"} <= set(history):
+        if (
+            origin is not None
+            and pd.notna(origin)
+            and {"observation_year", "hpi", "hpi_available"} <= set(history)
+        ):
             origin_year = int(origin)
             usable = history.loc[
                 history["hpi_available"].fillna(False) & history["hpi"].gt(0).fillna(False),
@@ -121,14 +125,19 @@ def availability_details(
                 "That profile supplies the Census housing and population inputs for screening."
             )
         count = profile.get("hpi_observation_count")
-        if reason == "not_in_model_ready_cohort" and pd.notna(count) and int(count) < 10:
+        if (
+            reason == "not_in_model_ready_cohort"
+            and count is not None
+            and pd.notna(count)
+            and int(count) < 10
+        ):
             details.append(
                 f"The forecast coverage screen requires at least 10 annual FHFA observations. "
                 f"This tract has {int(count)}."
             )
         if reason == "insufficient_current_similarity_features":
             feature_count = profile.get("similarity_feature_count")
-            if pd.notna(feature_count) and int(feature_count) < 8:
+            if feature_count is not None and pd.notna(feature_count) and int(feature_count) < 8:
                 details.append(
                     "The preliminary screen for historical matching needs at least 8 of 12 "
                     "Census profile measures. "
@@ -136,7 +145,7 @@ def availability_details(
                 )
             for field in ("population_total_estimate", "housing_units_total_estimate"):
                 value = profile.get(field)
-                if pd.isna(value) or float(value) <= 0:
+                if value is None or pd.isna(value) or float(value) <= 0:
                     details.append(
                         "Historical matching needs a positive Census estimate for "
                         f"{ACS_PROFILE_FEATURE_LABELS[field]} to compare neighborhood size."

@@ -2,7 +2,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 
 name: Continuous integration
 
@@ -30,8 +30,8 @@ jobs:
           python-version: "3.11"
           cache: pip
 
-      - name: Install package, application, and development tools
-        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,app]"
+      - name: Install package, application, and figure dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,app,local-forecast]"
 
       - name: Lint
         run: python -m ruff check .
