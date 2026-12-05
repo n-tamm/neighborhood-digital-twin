@@ -22,6 +22,10 @@ subsequent single-family HPI changes. The useful comparison for the interface is
 a reader can see what makes a match relevant and what each measure describes.
 [Zillow Region Insights](https://www.zillow.com/region-insights/) · [Zillow’s Grant Park example](https://www.zillow.com/region-insights/atlanta-ga/grant-park/269330/)
 
+The report follows a prospective buyer exploring the Reeds Lake area in Kent County, Michigan.
+Open tract 123 (`26081012300`) in the live app to follow that example from the housing profile
+to the three-year forecast and historical matches. [Reeds Lake walkthrough](../../reports/FINAL_REPORT_FIGURES.md#capture-the-reeds-lake-app-screens)
+
 ## Implemented user flow
 
 1. **Choose how to find a tract.** In live mode, the expanded, recommended control accepts a street

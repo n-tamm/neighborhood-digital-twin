@@ -313,13 +313,15 @@ Job 800 reads the approved job-601 stability evidence, job-602 selection scoreca
 measurements, and latest complete schema-1.1 job-700 release. It publishes five PNGs and one
 current manifest in `neighborhood_twin_evaluation`. The figures explain method flow, stability and
 representation selection, later-outcome utility, current availability, and one declared Michigan
-case. It does not fit preprocessing, change feature weights, retrieve matches, or open locked
+case. The default case is Reeds Lake, Kent County tract 123 (`26081012300`), at three years.
+It does not fit preprocessing, change feature weights, retrieve matches, or open locked
 tests. Run it after a relevant upstream analytical change or a reviewed visual-design change, then
 run job 900 so the manifest receives its table and column metadata.
 
-The current reviewed job-800 run is `1119453252796932`. It completed in 63 seconds and published
-build `20261129T153738278635Z` with five manifest rows. The current build and its source lineage
-are documented in `reports/SIMILARITY_FIGURES.md`.
+The November 29 reviewed run `1119453252796932` published build `20261129T153738278635Z` with
+five manifest rows and an Oakland County case. After deploying the updated job, run 800
+and then 900 to publish the Reeds Lake case. The report's [Reeds Lake figure](../reports/FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure)
+is reproducible from its saved extract.
 
 ### Reproduce the frozen forecast outputs
 

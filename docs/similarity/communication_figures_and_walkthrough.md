@@ -46,11 +46,10 @@ audit, selection, tree, and serving lineage.
 
 ## Case-study selection
 
-The default example is Oakland County, Michigan, tract `26125144200`, at the three-year horizon.
-It was selected using a declared communication rule rather than because it had an unusually good
-later outcome: it has ten matches across nine states, complete annual paths, and no
-query-side imputation. The example is intended to make the system easy to explain. It is not a
-claim that every current tract has equally complete or geographically diverse evidence.
+The default example is the Reeds Lake area in Kent County, Michigan, Census tract 123
+(`26081012300`), at the three-year horizon. Its ten matches span six states, and the reviewed
+paths have all four annual observations. This is the case used in the final report.
+[Reeds Lake case and reproduction instructions](../../reports/FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure)
 
 The map uses the project's display-only Census tract geometry to locate the query and candidates.
 Geometry is not used to calculate similarity, proximity, or model features. Plotly's standard
@@ -75,8 +74,8 @@ is designed to be opened during a standup. It proceeds through:
 
 Short speaking callouts are included at the points where the distinction between similarity,
 historical outcome evidence, and forecasting is most likely to be lost. The notebook reads the
-current figure manifest and governed tables. It does not contain a second implementation of the
-model.
+current figure manifest and governed tables. When the manifest's case image belongs to another
+tract or horizon, the notebook displays the selected matches and their trajectory rows.
 
 ## Operational boundary
 
@@ -97,8 +96,8 @@ source identifiers:
 - exact-tree run `344fbe71819f4a779b36701a5fdaf7b8`; and
 - serving release `analogue-20261121T163609734965Z`.
 
-The files range from 154,297 to 355,293 bytes. The outcome figure now includes both supervised
-models and the Oakland map heading uses the observed number of states.
+The files range from 154,297 to 355,293 bytes. The outcome figure includes both supervised
+models. That November 29 build still records the Oakland County demonstration case.
 
 The final set makes four project decisions visible: weighted matching is the default; bounded
 weight changes are stable but family ablations are not minor changes; analogue outcomes are useful

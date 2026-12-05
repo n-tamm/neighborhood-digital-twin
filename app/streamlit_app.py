@@ -2,7 +2,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 
 from __future__ import annotations
 
@@ -1150,7 +1150,7 @@ def main() -> None:
             search_text = st.text_input(
                 "Search by county or state (tract ID optional)",
                 value=st.session_state.get("place_search_text", "Autauga"),
-                placeholder="Oakland County or Michigan",
+                placeholder="Kent County or 26081012300",
             )
             submitted = st.form_submit_button("Find neighborhoods", width="stretch")
         if submitted or "place_results" not in st.session_state:
