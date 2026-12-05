@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 
 Known-answer tests for application formatting and chart construction.
 """
@@ -511,12 +511,44 @@ def test_housing_mix_preserves_zero_and_omits_unavailable_shares() -> None:
     """A zero Census share is a real estimate and a missing share is absent from the chart."""
 
     figure = housing_mix_figure(
-        {"single_family_share_estimate": 0.6, "mobile_home_share_estimate": 0.0}
+        {
+            "single_family_share_estimate": 0.6,
+            "multifamily_share_estimate": None,
+            "mobile_home_share_estimate": 0.0,
+            "other_structure_share_estimate": pd.NA,
+        }
     )
     assert {trace.name: list(trace.x) for trace in figure.data} == {
         "Single-family": [60.0],
         "Mobile home": [0.0],
     }
+
+
+def test_coverage_explanation_accepts_missing_numeric_inputs() -> None:
+    """Missing release and profile values should keep the existing coverage explanations."""
+
+    release = {"serving_as_of_year": None}
+    history = pd.DataFrame({"observation_year": [2025], "hpi": [200.0], "hpi_available": [True]})
+    forecast = availability_details(
+        {"hpi_observation_count": pd.NA},
+        history,
+        release,
+        "not_in_model_ready_cohort",
+        product="forecast",
+    )
+    assert len(forecast) == 1
+    assert "does not identify a specific missing input" in forecast[0]
+
+    analogue = availability_details(
+        {"population_total_estimate": None, "housing_units_total_estimate": pd.NA},
+        history,
+        release,
+        "insufficient_current_similarity_features",
+        product="analogue",
+    )
+    assert len(analogue) == 2
+    assert "total population" in analogue[0]
+    assert "total housing units" in analogue[1]
 
 
 def test_missing_profile_and_boundary_keep_historical_evidence_visible(

@@ -239,7 +239,7 @@ Set-Location neighborhood-digital-twin
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev,app]"
+python -m pip install -e ".[dev,app,local-forecast]"
 python -m ruff check .
 python -m mypy src app/neighborhood_app
 python -m pytest
@@ -253,7 +253,7 @@ cd neighborhood-digital-twin
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev,app]"
+python -m pip install -e ".[dev,app,local-forecast]"
 python -m ruff check .
 python -m mypy src app/neighborhood_app
 python -m pytest
@@ -392,8 +392,8 @@ reproduction command, source build or release, and app screenshot settings.
 Each environment has its own dependency declaration:
 
 - [pyproject.toml](pyproject.toml) defines the local package, test tools, app dependencies, and
-  the `local-forecast` extra for the exploratory notebook. Use `.[dev,app]` for the full local
-  checks, including app tests.
+  the `local-forecast` extra for the exploratory notebook and report figures. Use
+  `.[dev,app,local-forecast]` to run the same checks as GitHub CI.
 - [databricks.yml](databricks.yml) is authoritative for Databricks serverless job dependencies. It
   pins the job-specific GIS and plotting libraries (`pyshp`, `shapely`, and `matplotlib`), while
   the serverless runtime supplies Spark, Spark ML, MLflow, and its standard data libraries.
