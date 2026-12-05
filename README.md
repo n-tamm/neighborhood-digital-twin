@@ -379,6 +379,9 @@ figures and standup sequence are in the
 [similarity figure guide](reports/SIMILARITY_FIGURES.md). Local figure exports belong in the ignored
 `reports/generated/` directory.
 
+The [final report figure guide](reports/FINAL_REPORT_FIGURES.md) maps each report panel to the
+reproduction command, source build or release, and app screenshot settings.
+
 ### Dependencies
 
 Each environment has its own dependency declaration:

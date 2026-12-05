@@ -12,8 +12,9 @@
 - **Case study:** Oakland County, Michigan, tract `26125144200`, three-year horizon
 
 The five PNGs are a matched evidence set. The manifest records the exact audit, selection,
-forecast validation, retrieval, and serving runs used by the build. Use this build for the
-current app and report.
+forecast validation, retrieval, and serving runs used by the build. The app uses the first four
+figures. The final report uses the coverage figure and the
+[Reeds Lake case](FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure).
 
 ## Figure inventory and interpretation
 
@@ -38,7 +39,7 @@ current app and report.
 
 ## Why this case was selected
 
-The Michigan example met a predeclared communication rule: ten complete distinct-community
+The Oakland County example met a predeclared communication rule: ten complete distinct-community
 matches across nine states, complete three-year paths, and no query-side imputation. It was
 not selected because its later outcomes looked favorable. One example cannot establish national
 performance; figures 2 through 4 provide the broader evaluation and coverage evidence.

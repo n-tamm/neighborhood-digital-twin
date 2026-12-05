@@ -54,8 +54,8 @@ or a complete probability distribution.
 MAE, RMSE, signed error, 90th-percentile absolute error, interval coverage, and interval width are
 calculated for each of the four model-horizon combinations. Zero-change and state-trend errors are
 retained beside them as benchmarks. The threshold record flags whether a result has at least
-1,000 observations, MAE no worse than zero change, and coverage within ten percentage points of
-the 90% target.
+1,000 observations, MAE no worse than zero change, and coverage at or above 80%. That floor
+is ten percentage points below the 90% target.
 
 Missing a threshold creates an application warning; it does not delete the forecast or promote a
 baseline. The app publishes both supervised model outputs for every model-ready tract at both
