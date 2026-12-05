@@ -52,7 +52,7 @@ def test_hpi_chart_does_not_plot_unavailable_observations() -> None:
 
     history = pd.DataFrame(
         {
-            "observation_year": [2022, 2023, 2024],
+            "observation_year": [2021, 2022, 2024],
             "hpi": [200.0, None, 225.0],
             "hpi_available": [True, False, True],
         }
@@ -60,14 +60,17 @@ def test_hpi_chart_does_not_plot_unavailable_observations() -> None:
 
     figure = hpi_history_figure(history, reference_value=300_000)
 
-    assert list(figure.data[0].x) == [2022, 2024]
-    assert list(figure.data[0].y) == [200.0, 225.0]
-    assert list(figure.data[0].customdata[:, 0]) == pytest.approx(
+    assert list(figure.data[0].x) == [2021, 2022, 2023, 2024]
+    assert list(figure.data[0].y[[0, 3]]) == [200.0, 225.0]
+    assert pd.isna(figure.data[0].y[1:3]).all()
+    assert not figure.data[0].connectgaps
+    assert list(figure.data[0].customdata[[0, 3], 0]) == pytest.approx(
         [266_666.67, 300_000.0], abs=0.01
     )
     assert len(figure.data) == 2
     assert figure.data[1].yaxis == "y2"
     assert not figure.data[1].showlegend
+    assert pd.isna(figure.data[1].y[1:3]).all()
     assert figure.layout.yaxis2.title.text == "Illustrative dollar scale (anchored to 2024)"
     assert figure.layout.yaxis2.tickprefix == "$"
 
@@ -558,6 +561,7 @@ def test_missing_profile_and_boundary_keep_historical_evidence_visible(
     assert "no usable boundary for this tract" in text
     assert "could not link a current American Community Survey profile" in text
     assert "What happened afterward" in text
+    assert "21.6% to 21.6%" in text
     captions = "\n".join(item.value for item in app.caption)
     assert "illustrative dollar scale needs a usable median" in captions
     assert "FHFA index is unavailable in 2017" in captions

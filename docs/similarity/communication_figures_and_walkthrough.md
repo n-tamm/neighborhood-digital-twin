@@ -33,8 +33,8 @@ contains multiple current run IDs or if no serving release has all five validate
    interpretation.
 2. **Stability and representation selection:** shows the distribution of top-ten retention under
    declared model changes and the weighted-versus-PCA later-outcome comparison.
-3. **Outcome utility:** compares both weighted analogue summaries with zero change, state trend,
-   and regularized linear forecasting on identical expanded-validation queries.
+3. **Outcome utility** compares both weighted analogue summaries with regularized linear
+   regression, boosted trees, state trend, and zero change on the same validation queries.
 4. **Current availability:** shows the available population and every governed unavailable-result
    reason at one and three years.
 5. **Michigan case study:** locates ten historical matches, shows the top match's five family
@@ -48,7 +48,7 @@ audit, selection, tree, and serving lineage.
 
 The default example is Oakland County, Michigan, tract `26125144200`, at the three-year horizon.
 It was selected using a declared communication rule rather than because it had an unusually good
-later outcome: it has ten matches, ten represented candidate states, complete annual paths, and no
+later outcome: it has ten matches across nine states, complete annual paths, and no
 query-side imputation. The example is intended to make the system easy to explain. It is not a
 claim that every current tract has equally complete or geographically diverse evidence.
 
@@ -87,19 +87,18 @@ records one coherent set of lineage IDs. Run job 900 afterward to apply metadata
 
 ## Validated live result
 
-Job 800 run `887982270644008` completed successfully in 61 seconds and published build
-`20261121T204510966976Z`. The manifest contains the expected five rows and one coherent set of
+Job 800 run `1119453252796932` completed successfully in 63 seconds and published build
+`20261129T153738278635Z`. The manifest contains the expected five rows and one coherent set of
 source identifiers:
 
 - audit run `d4957281b60a407a9dc0b1a84d7c9e57`;
-- selection run `9da77fab59bd41d8b8b602493131a890`;
+- selection run `dfb9b995774247948948882798e37e0c`;
+- forecast validation run `f51ad8ff85c44fe5bbd665b20520f6e4`;
 - exact-tree run `344fbe71819f4a779b36701a5fdaf7b8`; and
 - serving release `analogue-20261121T163609734965Z`.
 
-The files range from 154,297 to 354,645 bytes, so each passed the publication-size guard. The final
-review also corrected the utility title and distinguished current tracts per horizon from total
-tract-horizon availability rows. All five PNGs were inspected after rendering. Job 900 run
-`477954237899280` completed successfully and reapplied metadata across the governed tables.
+The files range from 154,297 to 355,293 bytes. The outcome figure now includes both supervised
+models and the Oakland map heading uses the observed number of states.
 
 The final set makes four project decisions visible: weighted matching is the default; bounded
 weight changes are stable but family ablations are not minor changes; analogue outcomes are useful

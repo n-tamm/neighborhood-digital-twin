@@ -232,7 +232,7 @@ period.
 ## Visual evidence status
 
 Job 800 now publishes a reviewed five-figure communication package from the governed audit,
-selection, exact-retrieval, and serving outputs. The current build `20261121T204510966976Z`
+selection, exact-retrieval, and serving outputs. The current build `20261129T153738278635Z`
 contains:
 
 1. the complete method workflow;

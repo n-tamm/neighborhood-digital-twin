@@ -51,8 +51,8 @@ SIMILARITY_FIGURE_SPECS = (
     SimilarityFigureSpec(
         3,
         "analogue_outcome_utility",
-        "Historical analogues add context but not the strongest point forecast",
-        "Compares analogue later-outcome error with transparent forecast comparators.",
+        "Forecast and historical analogue error on the same queries",
+        "Compares analogue, supervised forecast, and baseline errors on shared validation queries.",
     ),
     SimilarityFigureSpec(
         4,
@@ -73,6 +73,8 @@ REQUIRED_SELECTION_METHODS = frozenset(
         "zero_change",
         "state_current_trend",
         "regularized_linear",
+        "gradient_boosted_trees",
+        "analogue_median_weighted_standardized",
         "analogue_inverse_distance_weighted_standardized",
         "analogue_inverse_distance_pca",
     }
@@ -175,6 +177,7 @@ def validate_figure_manifest_records(
         "similarity_figure_build_id",
         "source_analogue_audit_run_id",
         "source_analogue_selection_run_id",
+        "source_forecast_validation_run_id",
         "source_analogue_tree_run_id",
         "source_serving_release_id",
     )

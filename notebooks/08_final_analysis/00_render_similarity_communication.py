@@ -47,6 +47,7 @@ from pyspark.sql import functions
 from shapely import wkb
 
 from neighborhood_twin.data.databricks import qualified_name
+from neighborhood_twin.forecast_finalization import FORECAST_SELECTION_TABLE
 from neighborhood_twin.similarity_visuals import (
     DEFAULT_CASE_HORIZON_YEARS,
     DEFAULT_CASE_QUERY_GEOID,
@@ -60,6 +61,7 @@ from neighborhood_twin.similarity_visuals import (
 
 dbutils.widgets.text("catalog", "workspace", "Existing Unity Catalog catalog")
 dbutils.widgets.text("silver_schema", "neighborhood_twin_silver", "Silver schema")
+dbutils.widgets.text("model_schema", "neighborhood_twin_model", "Model schema")
 dbutils.widgets.text("evaluation_schema", "neighborhood_twin_evaluation", "Evaluation schema")
 dbutils.widgets.text("serving_schema", "neighborhood_twin_serving", "Serving schema")
 dbutils.widgets.text(
@@ -97,6 +99,7 @@ dbutils.widgets.text("case_top_k", str(DEFAULT_CASE_TOP_K), "Case-study match co
 
 catalog = dbutils.widgets.get("catalog").strip()
 silver_schema = dbutils.widgets.get("silver_schema").strip()
+model_schema = dbutils.widgets.get("model_schema").strip()
 evaluation_schema = dbutils.widgets.get("evaluation_schema").strip()
 serving_schema = dbutils.widgets.get("serving_schema").strip()
 stability_table = dbutils.widgets.get("stability_table").strip()
@@ -132,6 +135,7 @@ def _single_string(frame, column: str, label: str) -> str:
 
 stability = spark.table(qualified_name(catalog, evaluation_schema, stability_table))
 scorecard = spark.table(qualified_name(catalog, evaluation_schema, selection_scorecard_table))
+forecast_selection = spark.table(qualified_name(catalog, model_schema, FORECAST_SELECTION_TABLE))
 tree_scale = spark.table(qualified_name(catalog, evaluation_schema, tree_scale_table))
 release_manifest = spark.table(qualified_name(catalog, serving_schema, release_manifest_table))
 availability_all = spark.table(qualified_name(catalog, serving_schema, availability_table))
@@ -142,6 +146,13 @@ geometry = spark.table(qualified_name(catalog, silver_schema, geometry_table))
 
 audit_run_id = _single_string(stability, "analogue_audit_run_id", "Stability table")
 selection_run_id = _single_string(scorecard, "analogue_selection_run_id", "Selection scorecard")
+forecast_validation_run_id = _single_string(
+    scorecard, "source_forecast_validation_run_id", "Selection scorecard"
+)
+if forecast_validation_run_id != _single_string(
+    forecast_selection, "source_validation_run_id", "Final forecast specifications"
+):
+    raise RuntimeError("Refresh analogue evaluation with the finalized forecast validation run")
 tree_run_id = _single_string(tree_scale, "analogue_tree_run_id", "Tree scale table")
 
 complete_releases = (
@@ -216,6 +227,7 @@ def _manifest_record(sequence: int, path: Path) -> dict[str, object]:
         "byte_size": path.stat().st_size,
         "source_analogue_audit_run_id": audit_run_id,
         "source_analogue_selection_run_id": selection_run_id,
+        "source_forecast_validation_run_id": forecast_validation_run_id,
         "source_analogue_tree_run_id": tree_run_id,
         "source_serving_release_id": serving_release_id,
         "case_query_geoid_2020": case_query_geoid,
@@ -376,14 +388,20 @@ stability_pdf = stability.select(
     "perturbation_kind", "top_k_overlap_share", "top_three_retention_share"
 ).toPandas()
 overall_scorecard = scorecard.where(functions.col("slice_name") == "overall")
-available_methods = [
-    str(row["prediction_method"])
-    for row in overall_scorecard.select("prediction_method").distinct().collect()
-]
-validate_selection_methods(available_methods)
 scorecard_pdf = overall_scorecard.select(
-    "horizon_years", "prediction_method", "mae_log_change"
+    "horizon_years", "prediction_method", "mae_log_change", "query_count"
 ).toPandas()
+horizons = [1, 3]
+for horizon in horizons:
+    rows = scorecard_pdf.loc[scorecard_pdf["horizon_years"] == horizon]
+    validate_selection_methods(rows["prediction_method"].tolist())
+    if (
+        rows["prediction_method"].duplicated().any()
+        or rows["query_count"].nunique(dropna=False) != 1
+        or int(rows["query_count"].iloc[0]) <= 0
+        or not np.isfinite(rows["mae_log_change"]).all()
+    ):
+        raise RuntimeError(f"Invalid or unequal comparison rows for the {horizon}-year horizon")
 
 kind_order = [
     "small_weight_change",
@@ -432,7 +450,6 @@ method_order = [
     "analogue_inverse_distance_pca",
 ]
 method_labels = ["Weighted standardized", "PCA"]
-horizons = [1, 3]
 x_positions = np.arange(len(horizons))
 for index, (method, label, color) in enumerate(
     zip(method_order, method_labels, [NAVY, TEAL], strict=True)
@@ -478,20 +495,22 @@ save_matplotlib(2, figure)
 
 # Figure 3: later-outcome utility
 utility_methods = [
-    "zero_change",
-    "state_current_trend",
     "regularized_linear",
+    "gradient_boosted_trees",
     "analogue_median_weighted_standardized",
     "analogue_inverse_distance_weighted_standardized",
+    "state_current_trend",
+    "zero_change",
 ]
 utility_labels = [
-    "Zero change",
-    "State trend",
     "Regularized linear",
+    "Gradient-boosted trees",
     "Analogue median",
     "Analogue distance-weighted",
+    "State trend",
+    "Zero change",
 ]
-utility_colors = ["#9AA6AC", TEAL, NAVY, GOLD, ORANGE]
+utility_colors = [NAVY, TEAL, GOLD, ORANGE, "#78909C", "#AAB6BB"]
 figure, axes = plt.subplots(1, 2, figsize=(15, 7.2), sharey=True)
 maximum_error = max(scorecard_pdf["mae_log_change"].astype(float))
 for axis, horizon in zip(axes, horizons, strict=True):
@@ -508,33 +527,23 @@ for axis, horizon in zip(axes, horizons, strict=True):
     positions = np.arange(len(utility_labels))
     bars = axis.barh(positions, values, color=utility_colors, height=0.64)
     axis.set_yticks(positions, utility_labels)
-    axis.invert_yaxis()
+    axis.set_ylim(len(positions) - 0.5, -0.5)
     axis.set_xlim(0, maximum_error * 1.22)
-    axis.set_xlabel("Mean absolute cumulative log-change error")
-    axis.set_title(f"{horizon}-year later outcome")
+    axis.set_xlabel("Mean absolute error (cumulative log HPI change)")
+    count = int(scorecard_pdf.loc[scorecard_pdf["horizon_years"] == horizon, "query_count"].iloc[0])
+    axis.set_title(f"{horizon}-year outcomes · {count} validation queries")
     axis.bar_label(bars, fmt="%.3f", padding=5, fontsize=9)
     clean_axis(axis, grid_axis="x")
-    axis.text(
-        0.98,
-        0.03,
-        "Lower is better",
-        transform=axis.transAxes,
-        ha="right",
-        va="bottom",
-        fontsize=9,
-        color=MUTED,
-    )
 figure.suptitle(
-    "Analogues beat zero change, but the strongest forecast comparator performs better",
+    "Forecast and historical analogue error on the same queries",
     fontsize=17,
     fontweight="bold",
     y=0.98,
 )
 add_note(
     figure,
-    "Expanded validation queries from job 602; identical rows are used for every method. "
-    "Historical "
-    "analogues remain descriptive context and a secondary estimate, not the primary forecast.",
+    "Expanded historical validation from job 602. Both forecast models and baselines use the "
+    "same tract-years as the analogue estimates. Lower MAE means a smaller error.",
 )
 figure.subplots_adjust(bottom=0.16, top=0.86, wspace=0.12, left=0.19)
 save_matplotlib(3, figure)
@@ -678,6 +687,7 @@ query_label = (
     f"{query_row['query_county_name']}, {query_row['query_state_abbreviation']} "
     f"({query_row['query_tract_name']})"
 )
+case_state_count = len({row["candidate_state_abbreviation"] for row in case_matches})
 case_figure = make_subplots(
     rows=2,
     cols=2,
@@ -687,7 +697,8 @@ case_figure = make_subplots(
     horizontal_spacing=0.08,
     vertical_spacing=0.15,
     subplot_titles=(
-        "Ten matches span ten states",
+        f"{len(case_matches)} matches across {case_state_count} "
+        f"{'state' if case_state_count == 1 else 'states'}",
         "Closest match: feature-family gaps",
         "Observed FHFA paths after each historical match",
     ),

@@ -13,8 +13,7 @@ Metrics include MAE, RMSE, median and 90th-percentile absolute error, signed bia
 directional behavior, and skill over zero change. Results are sliced by time, region, transfer
 role, modeling cohort, housing composition, community size, and ACS uncertainty.
 
-The validated table contains 322 rows. Weighted analogue MAE is lower than PCA overall at both
-horizons: 0.0788 versus 0.0823 at one year and 0.1022 versus 0.1098 at three years when comparing
-each representation's better aggregation rule. The regularized-linear forecast remains more
-accurate at 0.0682 and 0.0801, so analogues remain secondary historical context. This table does
-not open the locked temporal test.
+Both supervised forecast models, state trend, zero change, and four analogue estimates use the
+same historical validation cases at each horizon. The forecast validation run ID identifies the
+source of the comparators. The [expanded evaluation](../similarity/expanded_evaluation.md) gives
+the current MAE and explains how it differs from the separate later-period forecast scorecard.

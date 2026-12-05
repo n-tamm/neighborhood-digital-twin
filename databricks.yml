@@ -947,7 +947,7 @@ resources:
               queries_per_group: "5"
               top_k: "10"
               pca_components: "6"
-              comparator_models: zero_change,state_current_trend,regularized_linear
+              comparator_models: zero_change,state_current_trend,regularized_linear,gradient_boosted_trees
               mlflow_experiment: ${var.analogue_selection_mlflow_experiment}
     current_analogue_retrieval:
       name: Neighborhood Digital Twin | 503 Modeling | Current Analogue Retrieval
@@ -1153,6 +1153,7 @@ resources:
             base_parameters:
               catalog: ${var.catalog}
               silver_schema: ${var.silver_schema}
+              model_schema: ${var.model_schema}
               evaluation_schema: ${var.evaluation_schema}
               serving_schema: ${var.serving_schema}
               stability_table: historical_analogue_stability_summary

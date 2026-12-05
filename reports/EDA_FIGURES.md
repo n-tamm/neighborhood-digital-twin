@@ -8,9 +8,9 @@ committed as changing binary files in Git.
 ## Shared location
 
 - **Volume:** `workspace.neighborhood_twin_gold.eda_figures`
-- **Current build:** `20261101T144931442020Z`
+- **Current build:** `20261119T173921495940Z`
 - **Current build directory:**
-  `/Volumes/workspace/neighborhood_twin_gold/eda_figures/build_id=20261101T144931442020Z/`
+  `/Volumes/workspace/neighborhood_twin_gold/eda_figures/build_id=20261119T173921495940Z/`
 - **Manifest table:**
   `workspace.neighborhood_twin_gold.gold_eda_figure_manifest`
 
@@ -33,7 +33,7 @@ successful run will replace the current manifest while retaining prior versioned
 11. `11_county_hpi_trend_story.png`
 12. `12_state_forecast_coverage.png`
 
-The refined workflow completed successfully on November 1, 2026. Its manifest contains all
+The current workflow completed successfully on November 19, 2026. Its manifest contains all
 twelve expected files, and the smallest rendered PNG is 86,138 bytes. The publication guard
 requires every file to exceed 10,000 bytes, so a blank or obviously incomplete render cannot
 silently become the current figure set.

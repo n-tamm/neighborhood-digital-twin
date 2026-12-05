@@ -15,7 +15,7 @@ received any selected query. Dimensions cover origin year, Census region, geogra
 modeling cohort, housing composition, community size, ACS uncertainty, and the exact sampling
 strata.
 
-The 78 validated rows confirm that every eligible housing-composition, community-size, and ACS
+The 77 validated rows confirm that every eligible housing-composition, community-size, and ACS
 uncertainty category has at least one query. Very rare categories still have only one case and
 cannot support a subgroup performance claim. Held-out states are deliberately oversampled at
 roughly 44% to 45% of queries, despite representing less than 2% of eligible rows, because the
