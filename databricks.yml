@@ -2,7 +2,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 
 bundle:
   name: neighborhood-digital-twin
@@ -1167,7 +1167,7 @@ resources:
               geometry_table: ${var.tract_display_geometry_table}
               figure_volume: ${var.similarity_figure_volume}
               figure_manifest_table: ${var.similarity_figure_manifest_table}
-              case_query_geoid: "26125144200"
+              case_query_geoid: "26081012300"
               case_horizon_years: "3"
               case_top_k: "10"
           environment_key: similarity_figures

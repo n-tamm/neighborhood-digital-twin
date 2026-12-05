@@ -1,6 +1,14 @@
 # Similarity Communication Figures
 
-## Current reviewed build
+## Reeds Lake walkthrough
+
+The report and walkthrough use the Reeds Lake area in Kent County, Michigan, Census tract 123
+(`26081012300`). Its ten three-year matches span six states. Job 800 now defaults to this tract
+and names the case output `05_neighborhood_case_study.png`. The
+[report figure guide](FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure) has the
+verified Reeds Lake figure recipe and source extract.
+
+## Reviewed November 29 build
 
 - **Build ID:** `20261129T153738278635Z`
 - **Databricks job:** `800 Presentation | Similarity Communication Figures`
@@ -12,8 +20,9 @@
 - **Case study:** Oakland County, Michigan, tract `26125144200`, three-year horizon
 
 The five PNGs are a matched evidence set. The manifest records the exact audit, selection,
-forecast validation, retrieval, and serving runs used by the build. Use this build for the
-current app and report.
+forecast validation, retrieval, and serving runs used by the build. The app uses the first four
+figures. The final report uses the coverage figure and the
+[Reeds Lake case](FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure).
 
 ## Figure inventory and interpretation
 
@@ -36,16 +45,16 @@ current app and report.
    identifies the top match's feature-family gaps, and plots the ten observed later FHFA paths.
    The paths are historical observations, not forecasts or causal counterfactuals.
 
-## Why this case was selected
+## Why the earlier Oakland case was selected
 
-The Michigan example met a predeclared communication rule: ten complete distinct-community
+The Oakland County example met a predeclared communication rule: ten complete distinct-community
 matches across nine states, complete three-year paths, and no query-side imputation. It was
 not selected because its later outcomes looked favorable. One example cannot establish national
 performance; figures 2 through 4 provide the broader evaluation and coverage evidence.
 
 ## Visual review
 
-The current build includes boosted trees and draws the Oakland state count directly from the
+The November 29 build includes boosted trees and draws the Oakland state count directly from the
 serving rows. It passed its five-file identity, lineage, and minimum-size checks. The four
 similarity PNGs in the app match the corresponding build files by checksum.
 
@@ -54,13 +63,13 @@ similarity PNGs in the app match the corresponding build files by checksum.
 Open
 [`01_similarity_model_walkthrough.py`](../notebooks/08_final_analysis/01_similarity_model_walkthrough.py)
 in Databricks. It reads the current manifest and published evidence, displays the figures in
-method order, and includes short speaking callouts. It does not retrain the model or implement a
-second retrieval path.
+method order, and includes short speaking callouts. When the published case image is for another
+tract or horizon, it shows the selected case's observed trajectory rows.
 
 The recommended sequence is: research question and boundary, five-table serving contract,
 feature representation and preprocessing, the weighted-distance algorithm, time-safety, the
 evaluation framework, representation selection, outcome utility, current coverage, exact batch
-scale, Michigan example, and interpretation limits.
+scale, Reeds Lake example, and interpretation limits.
 
 ## Reproduce or refresh
 

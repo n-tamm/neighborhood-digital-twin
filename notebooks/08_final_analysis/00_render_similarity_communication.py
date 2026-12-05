@@ -3,7 +3,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 # ruff: noqa: E402, F821
 
 # COMMAND ----------
@@ -643,7 +643,7 @@ save_matplotlib(4, figure)
 
 # COMMAND ----------
 
-# Figure 5: governed Michigan case study
+# Figure 5: governed neighborhood case study
 case_matches_frame = matches.where(
     (functions.col("query_geoid_2020") == case_query_geoid)
     & (functions.col("horizon_years") == case_horizon_years)
@@ -687,6 +687,8 @@ query_label = (
     f"{query_row['query_county_name']}, {query_row['query_state_abbreviation']} "
     f"({query_row['query_tract_name']})"
 )
+if case_query_geoid == DEFAULT_CASE_QUERY_GEOID:
+    query_label = f"Reeds Lake area · {query_label}"
 case_state_count = len({row["candidate_state_abbreviation"] for row in case_matches})
 case_figure = make_subplots(
     rows=2,
@@ -856,8 +858,8 @@ case_figure.update_layout(
     title={
         "text": (
             f"Historical analogues for {query_label}<br>"
-            "<sup>Selected because it has ten state-diverse matches, complete three-year paths, "
-            "and no query-side imputation</sup>"
+            f"<sup>{len(case_matches)} matches and their observed {case_horizon_years}-year "
+            "housing-market paths</sup>"
         ),
         "x": 0.02,
         "xanchor": "left",

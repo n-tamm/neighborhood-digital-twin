@@ -64,8 +64,6 @@ in place, but the submission package is not yet complete:
   repository;
 - final report figures are reproducibly generated, but the team still needs to select and embed
   at least three of them in the report and reconcile every displayed value with the final releases;
-- one contributor-recorded Copilot use still needs the contributor to confirm the exact model and
-  any available settings before the AI appendix is final; and
 - the Databricks application builds and runs, but its beta platform source scanner currently exits
   with `scanner run failed` without producing a vulnerability result; Databricks treats an
   incomplete scan as unavailable, so this cannot be treated as a clean security scan and should be
@@ -81,3 +79,8 @@ Databricks base-image dependency conflict. The full suite passes with 160 tests,
 mypy passes for the 41 checked source modules, and the sample application renders headlessly on the
 pinned version. This is a release checkpoint, not a substitute for repeating the checks after the
 last content change.
+
+The [AI appendix](../../reports/AI_USAGE_APPENDIX.md) now records the Copilot model disclosed
+by the forecasting contributor and marks its unrecorded settings. The
+[final report figure guide](../../reports/FINAL_REPORT_FIGURES.md) traces the report panels to their
+source builds and releases.

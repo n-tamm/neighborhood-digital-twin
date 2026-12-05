@@ -3,7 +3,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 # ruff: noqa: E402, F821
 
 # COMMAND ----------
@@ -393,14 +393,13 @@ display(
 # MAGIC %md
 # MAGIC ## 8. What does one application result look like?
 # MAGIC
-# MAGIC The default example is Oakland County, Michigan, tract `26125144200`. It was selected by a
-# MAGIC declared communication rule: ten three-year matches across nine states, complete
-# MAGIC annual paths, and no imputed query feature. It is a clear demonstration case, not evidence
-# MAGIC that every tract will have the same quality or geographic diversity.
+# MAGIC The default example is the Reeds Lake area in Kent County, Michigan, Census tract 123
+# MAGIC (`26081012300`). It follows the example in the final report. The reviewed three-year
+# MAGIC result contains ten matches across six states, with four observed values per match.
 # MAGIC
 # MAGIC **Speaking callout:** On the map, the numbers are match ranks. The feature gaps explain why
 # MAGIC the closest result is close under the model. The lower panel shows observed historical FHFA
-# MAGIC paths after each candidate year—not forecasts for Oakland County.
+# MAGIC paths after each candidate year. Those paths show what happened in the matched places.
 
 # COMMAND ----------
 
@@ -451,7 +450,31 @@ display(
 
 # COMMAND ----------
 
-show_figure(5)
+case_manifest = figures.where(
+    (functions.col("figure_sequence") == 5)
+    & (functions.col("case_query_geoid_2020") == case_query_geoid)
+    & (functions.col("case_horizon_years") == case_horizon_years)
+)
+if case_manifest.first() is not None:
+    show_figure(5)
+else:
+    print("The published case figure is for another tract or horizon. Observed paths follow.")
+    display(
+        spark.table(qualified_name(catalog, serving_schema, trajectory_table))
+        .where(
+            (functions.col("serving_release_id") == serving_release_id)
+            & (functions.col("query_geoid_2020") == case_query_geoid)
+            & (functions.col("horizon_years") == case_horizon_years)
+        )
+        .select(
+            "match_rank",
+            "candidate_county_name",
+            "candidate_state_abbreviation",
+            "trajectory_year_offset",
+            "trajectory_cumulative_change_pct",
+        )
+        .orderBy("match_rank", "trajectory_year_offset")
+    )
 
 # COMMAND ----------
 

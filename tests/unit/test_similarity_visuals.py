@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import pytest
 
 from neighborhood_twin.similarity_visuals import (
     CASE_MATCH_KEY,
+    DEFAULT_CASE_QUERY_GEOID,
     SIMILARITY_FIGURE_SPECS,
     figure_spec,
     validate_case_records,
@@ -35,7 +36,8 @@ def _case_key(rank: int) -> dict[str, object]:
 
 def test_figure_specs_have_stable_contiguous_names() -> None:
     assert [spec.sequence for spec in SIMILARITY_FIGURE_SPECS] == [1, 2, 3, 4, 5]
-    assert figure_spec(5).file_name == "05_oakland_county_case_study.png"
+    assert DEFAULT_CASE_QUERY_GEOID == "26081012300"
+    assert figure_spec(5).file_name == "05_neighborhood_case_study.png"
     with pytest.raises(ValueError, match="Unknown"):
         figure_spec(6)
 

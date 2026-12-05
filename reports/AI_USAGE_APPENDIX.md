@@ -38,11 +38,11 @@ source materials, and generated results so planned work was not described as com
 |---|---|---|---|---|
 | OpenAI ChatGPT/Codex workspace assistant | GPT-5 | Not exposed in the available session metadata | Not exposed or author-selected | No model parameters were exposed or selected by the authors |
 | OpenAI ChatGPT/Codex workspace assistant, used for the repository documentation and docstring review | GPT-6.2 Sol | Not exposed in the session metadata | Not exposed or author-selected | No additional settings recorded |
-| OpenAI Copilot in VS Code, used on the forecast feature-ablation notebook | Exact underlying model requires contributor confirmation | Not recorded | Not recorded | Not recorded |
+| OpenAI ChatGPT/Codex workspace assistant, used for the report figure reproduction code | GPT-6 | Not exposed in the session metadata | Not exposed or author-selected | No additional settings recorded |
+| Copilot in VS Code, used for feature ablation, forecast horizon and split work, training-fold diagnostics, scorecard analysis, and MAE charts | GPT-6 Luna (`gpt-6-luna`) | Not recorded | Not recorded | Not recorded |
 
-The table reports only information that can be verified. Unknown settings are not inferred. The
-Copilot row must be completed by the contributing author before final submission if that notebook
-remains part of the submitted codebase.
+The Copilot entry uses the contributing author's disclosure in the repository history
+(`e1e0d32`). Settings marked as unrecorded are unknown.
 
 ## How prompts were composed
 

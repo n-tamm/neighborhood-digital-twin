@@ -207,6 +207,11 @@ The live Streamlit application serves current profiles, observed FHFA history, h
 analogues, and both forecast models at one and three years where tract data supports them.
 The local sample runs with one real tract and a small set of historical data.
 
+For the report's user story, enter `26081012300` in the live app, select **Find neighborhoods**,
+then **Open search result**. That opens the Reeds Lake area in Kent County, Michigan, Census
+tract 123. Use **Overview**, **Forecast**, and **Historical Analogues** with the three-year
+horizon to follow the walkthrough. [Report figures and screenshots](reports/FINAL_REPORT_FIGURES.md)
+
 ### Prerequisites
 
 - Git and access to this repository.
@@ -378,6 +383,9 @@ The current build IDs, filenames, and export commands are maintained in the
 figures and standup sequence are in the
 [similarity figure guide](reports/SIMILARITY_FIGURES.md). Local figure exports belong in the ignored
 `reports/generated/` directory.
+
+The [final report figure guide](reports/FINAL_REPORT_FIGURES.md) maps each report panel to the
+reproduction command, source build or release, and app screenshot settings.
 
 ### Dependencies
 
