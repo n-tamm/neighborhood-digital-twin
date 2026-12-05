@@ -164,8 +164,8 @@ def kent_paths(case: dict[str, Any]) -> list[list[float]]:
     return paths
 
 
-def outline_arcs(topology: dict[str, Any]) -> list[list[tuple[float, float]]]:
-    """Decode Plotly's delta-encoded U.S. TopoJSON arcs into longitude and latitude."""
+def state_outlines(topology: dict[str, Any]) -> list[list[tuple[float, float]]]:
+    """Decode the exterior boundaries of the contiguous states and D.C. from Plotly TopoJSON."""
 
     x_scale, y_scale = topology["transform"]["scale"]
     x_offset, y_offset = topology["transform"]["translate"]
@@ -178,7 +178,18 @@ def outline_arcs(topology: dict[str, Any]) -> list[list[tuple[float, float]]]:
             y += dy
             points.append((x * x_scale + x_offset, y * y_scale + y_offset))
         arcs.append(points)
-    return arcs
+    outlines = []
+    for state in topology["objects"]["subunits"]["geometries"]:
+        if state["id"] in {"AK", "HI"}:
+            continue
+        polygons = [state["arcs"]] if state["type"] == "Polygon" else state["arcs"]
+        for exterior, *_holes in polygons:
+            outline: list[tuple[float, float]] = []
+            for arc_index in exterior:
+                points = arcs[arc_index] if arc_index >= 0 else arcs[~arc_index][::-1]
+                outline.extend(points if not outline else points[1:])
+            outlines.append(outline)
+    return outlines
 
 
 def save_kent_case(case: dict[str, Any], map_path: Path | None, output: Path) -> None:
@@ -192,7 +203,7 @@ def save_kent_case(case: dict[str, Any], map_path: Path | None, output: Path) ->
         topology = json.loads(map_path.read_text(encoding="utf-8"))
 
     navy, muted, grid = "#17324D", "#5F6B76", "#D8DEE4"
-    figure = plt.figure(figsize=(15, 9), facecolor="white")
+    figure = plt.figure(figsize=(15, 8.9), facecolor="white")
     figure.text(
         0.05,
         0.951,
@@ -215,9 +226,9 @@ def save_kent_case(case: dict[str, Any], map_path: Path | None, output: Path) ->
     )
     map_axis = figure.add_subplot(axes[0, 0])
     map_axis.set_title("A   Historical matches by state", loc="left", weight="bold", color=navy)
-    for arc in outline_arcs(topology):
-        x, y = zip(*arc, strict=True)
-        map_axis.plot(x, y, linewidth=0.5, color="#A6B8C6")
+    for outline in state_outlines(topology):
+        x, y = zip(*outline, strict=True)
+        map_axis.fill(x, y, linewidth=0.6, edgecolor="#A6B8C6", facecolor="#EDF2F4")
     map_axis.set(xlim=(-126, -66), ylim=(24, 50.2), aspect=1.2)
     map_axis.set_axis_off()
     for state, count in counts.items():

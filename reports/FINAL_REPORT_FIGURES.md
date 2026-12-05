@@ -34,10 +34,20 @@ evaluations. [Forecast run order](../docs/PIPELINE_RUN_ORDER.md#reproduce-the-fr
 
 ## Rebuild the Reeds Lake analogue figure
 
-Use a Databricks profile with read access to the app's data tables and permission to use its
-SQL warehouse. Set `DATABRICKS_WAREHOUSE_ID` to that warehouse's ID from the Databricks
-workspace. The report command reads the app's published rows and verifies that its analogue
-release matches the table above.
+The [Reeds Lake extract](../data/samples/report_kent_tract_123_case.json) was verified against the
+published Databricks release. To rebuild the report figure from it, run these commands from the
+repository root.
+
+```powershell
+python -m pip install -e ".[local-forecast]"
+python reports/render_figures.py kent-case --case-input data/samples/report_kent_tract_123_case.json --output reports/generated/kent_tract_123_case.png
+```
+
+The command downloads U.S. state outlines distributed by Plotly. Supply `--map-input` with a
+local copy of the outline file to run without an internet connection. [Plotly U.S. outlines](https://cdn.plot.ly/usa_110m.json)
+
+To verify the extract against Databricks, use a profile with app-table read access and permission
+to use its SQL warehouse. The live command checks the serving release before rendering.
 
 ```powershell
 python -m pip install -e ".[app,local-forecast]"
@@ -46,16 +56,11 @@ $env:DATABRICKS_WAREHOUSE_ID = "<warehouse-id>"
 python reports/render_figures.py kent-case --output reports/generated/kent_tract_123_case.png --save-case reports/generated/kent_tract_123_case.json
 ```
 
-The case contains ten distinct matched tracts across six states, the five feature-family gaps
-for the closest match, and four observed HPI values per match. The figure groups matches by
-state and highlights Arapahoe County's 2017–2020 path. The map uses U.S. outlines distributed by
-Plotly. [Plotly U.S. outlines](https://cdn.plot.ly/usa_110m.json)
-
-Keep the exported case JSON with the submitted report artifacts so an app refresh cannot
-change the case used in the report. To rebuild from that saved extract, run the
-same command with `--case-input reports/generated/kent_tract_123_case.json` in place of
-`--save-case`. Supply `--map-input` with a downloaded copy of `usa_110m.json` to render
-without internet access.
+The case contains ten matches across six states and all 40 observations in their three-year
+paths. The closest match, Arapahoe County, rose 12.5% from 2017 to 2020. The ten outcomes had a
+19.9% median and a 9.5% to 26.6% 10th–90th percentile range. These values use interpolation on
+the observed percentage changes, as the app does. The serving summary table uses approximate
+quantiles on the log-change scale. [Serving summary table](../docs/data/75_serving_analogue_summary_current.md)
 
 ## Capture the Reeds Lake app screens
 
