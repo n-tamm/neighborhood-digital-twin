@@ -19,8 +19,8 @@ rows only for the governed stable longitudinal tract cohort because its ACS feat
 compared across the Census redesign. Post-2020 origins may use the broader 2020-geography cohort.
 
 Log change is used because multi-year changes combine consistently and because prediction errors
-have a clear signed interpretation. For display, predictions are converted to annualized percent
-change:
+have a clear signed interpretation. The app converts the predicted log change to a cumulative
+percentage using `(exp(predicted log change) - 1) * 100`. It also displays the annualized rate:
 
 ```text
 (exp(predicted log change / horizon) - 1) * 100

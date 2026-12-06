@@ -22,6 +22,7 @@ from typing import Any
 from urllib.request import urlopen
 
 from matplotlib import pyplot as plt
+from matplotlib.patches import Patch
 from matplotlib.ticker import PercentFormatter
 
 from neighborhood_twin.report_figures import forecast_interval_figure
@@ -29,6 +30,14 @@ from neighborhood_twin.report_figures import forecast_interval_figure
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE_SAMPLE = ROOT / "data" / "samples" / "forecast_evaluation_threshold.jsonl"
 COVERAGE_RUN = "29c68a5af1e74daab6e06ff7aa2aa9e9"
+SPLIT_SAMPLE = ROOT / "data" / "samples" / "report_forecast_split.jsonl"
+SPLIT_BUILD = "20261119T161033445114Z"
+SPLIT_ROLES = {
+    "training": ("Development training", "#21665E"),
+    "validation": ("Validation", "#3776AB"),
+    "calibration": ("Interval calibration", "#C68824"),
+    "locked_temporal_test": ("Later evaluation", "#684A92"),
+}
 KENT_GEOID = "26081012300"
 ANALOGUE_RELEASE = "analogue-20261121T163609734965Z"
 MAP_SOURCE = "https://cdn.plot.ly/usa_110m.json"
@@ -49,6 +58,77 @@ def save_coverage(output: Path) -> None:
         raise ValueError(f"Report Figure 2B requires forecast finalization {COVERAGE_RUN}.")
     figure = forecast_interval_figure(rows)
     figure.savefig(output, dpi=190, bbox_inches="tight", facecolor="white")
+    plt.close(figure)
+
+
+def save_forecast_split(output: Path) -> None:
+    """Render the report's development assignments by forecast starting year."""
+
+    rows = [json.loads(line) for line in SPLIT_SAMPLE.read_text(encoding="utf-8").splitlines()]
+    assignments = {(row["horizon_years"], row["temporal_role"]): row for row in rows}
+    expected = {(horizon, role) for horizon in (1, 3) for role in SPLIT_ROLES}
+    if len(rows) != len(expected) or set(assignments) != expected:
+        raise ValueError("The split extract must have each role for both published horizons.")
+    if {row["model_readiness_build_id"] for row in rows} != {SPLIT_BUILD}:
+        raise ValueError(f"The report split requires model-readiness build {SPLIT_BUILD}.")
+    for (horizon, _), row in assignments.items():
+        origins = row["origins"]
+        if not origins or origins != sorted(set(origins)):
+            raise ValueError("Forecast starting years must be present, ordered, and unique.")
+        if [year + horizon for year in origins] != row["endpoints"]:
+            raise ValueError("Forecast split outcome years must match their horizon.")
+
+    years = sorted({year for row in rows for year in row["origins"]})
+    color = "#17324D"
+    muted = "#536778"
+    figure, axis = plt.subplots(figsize=(12, 3.4), facecolor="white")
+    for position, horizon in zip((1, 0), (1, 3), strict=True):
+        for role, (_, fill) in SPLIT_ROLES.items():
+            origins = assignments[horizon, role]["origins"]
+            axis.barh(
+                position,
+                0.83,
+                left=[year - 0.415 for year in origins],
+                height=0.52,
+                color=fill,
+            )
+    axis.set_yticks([1, 0], ["1 year", "3 years"])
+    axis.set_xticks(range(years[0], years[-1] + 1))
+    axis.set_xlim(years[0] - 0.5, years[-1] + 0.5)
+    axis.set_ylim(-0.53, 1.53)
+    axis.set_xlabel("Forecast starting year", color=color, fontsize=13, labelpad=9)
+    axis.tick_params(colors=color, labelsize=12, length=0, pad=7)
+    axis.spines[["left", "right", "top"]].set_visible(False)
+    axis.spines["bottom"].set_color("#A9BAC6")
+    axis.set_axisbelow(True)
+    axis.grid(axis="x", color="#E6EDF1", linewidth=0.7)
+    figure.suptitle(
+        "Forecast years by purpose",
+        x=0.105,
+        y=0.96,
+        ha="left",
+        color=color,
+        fontsize=19,
+        fontweight="bold",
+    )
+    figure.legend(
+        handles=[Patch(facecolor=fill, label=label) for label, fill in SPLIT_ROLES.values()],
+        loc="upper left",
+        bbox_to_anchor=(0.105, 0.83),
+        borderaxespad=0,
+        ncols=4,
+        frameon=False,
+        fontsize=11,
+    )
+    figure.text(
+        0.105,
+        0.04,
+        "Source: model-readiness split assignments. Blocks show forecast starts.",
+        color=muted,
+        fontsize=10,
+    )
+    figure.subplots_adjust(left=0.105, right=0.98, top=0.67, bottom=0.27)
+    figure.savefig(output, dpi=190, facecolor="white")
     plt.close(figure)
 
 
@@ -337,6 +417,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="figure", required=True)
     coverage = commands.add_parser("forecast-coverage")
     coverage.add_argument("--output", type=Path, required=True)
+    split = commands.add_parser("forecast-split")
+    split.add_argument("--output", type=Path, required=True)
     kent = commands.add_parser("kent-case")
     kent.add_argument("--output", type=Path, required=True)
     kent.add_argument("--case-input", type=Path, help="Rebuild from a previously exported case")
@@ -347,6 +429,8 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     if args.figure == "forecast-coverage":
         save_coverage(args.output)
+    elif args.figure == "forecast-split":
+        save_forecast_split(args.output)
     else:
         case = (
             json.loads(args.case_input.read_text(encoding="utf-8"))
