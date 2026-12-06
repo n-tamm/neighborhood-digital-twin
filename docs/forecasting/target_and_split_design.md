@@ -47,9 +47,10 @@ historical reference. Active forecast fitting and evaluation use one- and three-
 ## Point-in-time feature rule
 
 For origin `t`, features use HPI observations ending at `t`, county and state context available at
-`t`, and the most recent ACS release whose release year is no later than `t`. A newer ACS release
-is not used merely because it is available today. `acs_measurement_age_years` records how old the
-selected release is at the origin.
+`t`, and the newest ACS vintage whose assigned availability year is no later than `t`. The
+pipeline sets that availability year to the ACS vintage year plus one. The
+`acs_measurement_age_years` feature is the forecast origin year minus the assigned availability
+year. [Historical neighborhood state](../data/41_gold_neighborhood_state_historical.md)
 
 ## Geography cohorts
 
