@@ -13,6 +13,8 @@ The manifest is replaced only after all expected figures render and pass a minim
 check. Figure files remain versioned in the evaluation schema's `model_evaluation_figures` managed
 volume, so replacing the current manifest does not erase prior builds.
 
-The current build is `20261030T203807838205Z`. It contains seven visually reviewed PNGs; the
-smallest is 97,768 bytes. See the [model evaluation figure guide](../../reports/MODEL_EVALUATION_FIGURES.md)
-for the figure inventory, initial findings, and reproduction instructions.
+The current build is `20261121T204651124557Z`. It contains seven visually reviewed PNGs;
+job run `213227950122594` published the current matched set. The tracked JSONL is a
+point-in-time sample from an earlier build and should not be used to identify the current
+volume files. See the [model evaluation figure guide](../../reports/MODEL_EVALUATION_FIGURES.md)
+for the current inventory, findings, and reproduction instructions.

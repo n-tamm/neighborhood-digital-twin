@@ -20,7 +20,8 @@ reference is calculated on the same horizon, slice, and rows as the candidate.
 ## Interpretation
 
 Skill makes baseline value explicit. A favorable raw error is not enough if a no-change rule does
-equally well. The current one-year linear model improves MAE by about 39% relative to zero change.
+equally well. The plotted validation lines show positive improvement for the project models and
+most baselines at both horizons, with state trend showing especially strong relative skill.
 
 ## Limits
 
