@@ -18,8 +18,9 @@ The original figure showed nine one-year training origins, three three-year orig
 five-year origins under the earlier calendar-decade restriction. That arbitrary restriction has
 since been removed. The durable interpretation remains: longer horizons have fewer independent
 market periods than their row counts suggest, because millions of repeated tract rows add
-cross-sectional detail without creating new historical time periods. A refreshed version of this
-figure should be generated before it is used in the final report.
+cross-sectional detail without creating new historical time periods. The final report uses a
+[forecast split timeline](../../../reports/FINAL_REPORT_FIGURES.md#rebuild-the-forecast-split-figure)
+from the verified November 19 split.
 
 Calibration and locked-test cells show reserved data. Their presence in the assignment contract
 does not mean those outcomes were used for model choice. The finalization workflow opened the

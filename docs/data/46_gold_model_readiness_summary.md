@@ -17,10 +17,10 @@ replace the append-only quality metrics. Hard invariants such as duplicate keys,
 target timing, split reconciliation, and holdout-region count remain in
 `workspace.neighborhood_twin_quality.gold_quality_metrics`.
 
-The summary makes the main limitation visible: the five-year horizon has many tract rows but only
-two independent training origins. Row volume should never be mistaken for independent temporal
-evidence when repeated tract observations and overlapping ACS releases are involved. The active
-forecast model excludes five-year results from fitting and evaluation.
+For the November 19 split build, the five-year horizon has three training start years and one
+validation start year. Repeated tract observations and overlapping ACS releases provide many
+rows within those few time periods. The active forecast model fits and evaluates the one- and
+three-year horizons.
 
 It also profiles 34 raw features, housing-mix bands, and housing-unit relative-MOE bands. Core ACS
 composition fields are complete after the model-feature eligibility join, while exact five-year

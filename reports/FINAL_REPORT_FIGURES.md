@@ -12,6 +12,7 @@ an image. Use `reports/generated/` for local exports.
 | 2B | Later-period interval coverage | Finalization `29c68a5af1e74daab6e06ff7aa2aa9e9`. [Local reproduction](#rebuild-the-interval-coverage-chart) |
 | 3 | Historical matches for Reeds Lake | Analogue release `analogue-20261121T163609734965Z`, three-year results for Kent County, Michigan, tract 123. [Local reproduction](#rebuild-the-reeds-lake-analogue-figure) |
 | 4 | App Forecast and Historical Analogues screens | Forecast release `forecast-20261122T164538152848Z` and the analogue release above. [Screenshot steps](#capture-the-reeds-lake-app-screens) |
+| B1 | Forecast starting years by purpose | Model readiness build `20261119T161033445114Z`. [Local reproduction](#rebuild-the-forecast-split-figure) |
 
 Panels 1A, 1B, and 2A also have reviewed copies in [the app figure folder](../app/assets/data_science/).
 The guides list the corresponding figure manifests and managed-volume locations.
@@ -78,3 +79,16 @@ quantiles on the log-change scale. [Serving summary table](../docs/data/75_servi
 
 The screenshots show the presentation of the case. The model scorecards and Figures 2–3
 provide the analytical evidence for the report's conclusions.
+
+## Rebuild the forecast split figure
+
+```powershell
+python -m pip install -e ".[local-forecast]"
+python reports/render_figures.py forecast-split --output reports/generated/forecast_temporal_split.png
+```
+
+The [split extract](../data/samples/report_forecast_split.jsonl) contains the distinct forecast
+starting and outcome years for the four roles at each active horizon. It was checked against
+the published split table. The blocks describe assigned development and evaluation years.
+For calibration and later evaluation, finalization fits the fixed models on known labels whose
+endpoints precede each scoring start. [Split table](../docs/data/44_gold_model_split_assignment.md)

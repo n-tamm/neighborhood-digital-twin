@@ -19,8 +19,8 @@ rows only for the governed stable longitudinal tract cohort because its ACS feat
 compared across the Census redesign. Post-2020 origins may use the broader 2020-geography cohort.
 
 Log change is used because multi-year changes combine consistently and because prediction errors
-have a clear signed interpretation. For display, predictions are converted to annualized percent
-change:
+have a clear signed interpretation. The app converts the predicted log change to a cumulative
+percentage using `(exp(predicted log change) - 1) * 100`. It also displays the annualized rate:
 
 ```text
 (exp(predicted log change / horizon) - 1) * 100
@@ -47,9 +47,10 @@ historical reference. Active forecast fitting and evaluation use one- and three-
 ## Point-in-time feature rule
 
 For origin `t`, features use HPI observations ending at `t`, county and state context available at
-`t`, and the most recent ACS release whose release year is no later than `t`. A newer ACS release
-is not used merely because it is available today. `acs_measurement_age_years` records how old the
-selected release is at the origin.
+`t`, and the newest ACS vintage whose assigned availability year is no later than `t`. The
+pipeline sets that availability year to the ACS vintage year plus one. The
+`acs_measurement_age_years` feature is the forecast origin year minus the assigned availability
+year. [Historical neighborhood state](../data/41_gold_neighborhood_state_historical.md)
 
 ## Geography cohorts
 
