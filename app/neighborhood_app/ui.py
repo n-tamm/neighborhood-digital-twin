@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 
 Formatting and shared presentation helpers for the Streamlit application.
 """
@@ -137,11 +137,7 @@ def availability_details(
             )
         if reason == "insufficient_current_similarity_features":
             feature_count = profile.get("similarity_feature_count")
-            if (
-                feature_count is not None
-                and pd.notna(feature_count)
-                and int(feature_count) < 8
-            ):
+            if feature_count is not None and pd.notna(feature_count) and int(feature_count) < 8:
                 details.append(
                     "The preliminary screen for historical matching needs at least 8 of 12 "
                     "Census profile measures. "

@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 
 Known-answer tests for application formatting and chart construction.
 """
@@ -52,7 +52,7 @@ def test_hpi_chart_does_not_plot_unavailable_observations() -> None:
 
     history = pd.DataFrame(
         {
-            "observation_year": [2022, 2023, 2024],
+            "observation_year": [2021, 2022, 2024],
             "hpi": [200.0, None, 225.0],
             "hpi_available": [True, False, True],
         }
@@ -60,14 +60,17 @@ def test_hpi_chart_does_not_plot_unavailable_observations() -> None:
 
     figure = hpi_history_figure(history, reference_value=300_000)
 
-    assert list(figure.data[0].x) == [2022, 2024]
-    assert list(figure.data[0].y) == [200.0, 225.0]
-    assert list(figure.data[0].customdata[:, 0]) == pytest.approx(
+    assert list(figure.data[0].x) == [2021, 2022, 2023, 2024]
+    assert list(figure.data[0].y[[0, 3]]) == [200.0, 225.0]
+    assert pd.isna(figure.data[0].y[1:3]).all()
+    assert not figure.data[0].connectgaps
+    assert list(figure.data[0].customdata[[0, 3], 0]) == pytest.approx(
         [266_666.67, 300_000.0], abs=0.01
     )
     assert len(figure.data) == 2
     assert figure.data[1].yaxis == "y2"
     assert not figure.data[1].showlegend
+    assert pd.isna(figure.data[1].y[1:3]).all()
     assert figure.layout.yaxis2.title.text == "Illustrative dollar scale (anchored to 2024)"
     assert figure.layout.yaxis2.tickprefix == "$"
 
@@ -508,12 +511,44 @@ def test_housing_mix_preserves_zero_and_omits_unavailable_shares() -> None:
     """A zero Census share is a real estimate and a missing share is absent from the chart."""
 
     figure = housing_mix_figure(
-        {"single_family_share_estimate": 0.6, "mobile_home_share_estimate": 0.0}
+        {
+            "single_family_share_estimate": 0.6,
+            "multifamily_share_estimate": None,
+            "mobile_home_share_estimate": 0.0,
+            "other_structure_share_estimate": pd.NA,
+        }
     )
     assert {trace.name: list(trace.x) for trace in figure.data} == {
         "Single-family": [60.0],
         "Mobile home": [0.0],
     }
+
+
+def test_coverage_explanation_accepts_missing_numeric_inputs() -> None:
+    """Missing release and profile values should keep the existing coverage explanations."""
+
+    release = {"serving_as_of_year": None}
+    history = pd.DataFrame({"observation_year": [2025], "hpi": [200.0], "hpi_available": [True]})
+    forecast = availability_details(
+        {"hpi_observation_count": pd.NA},
+        history,
+        release,
+        "not_in_model_ready_cohort",
+        product="forecast",
+    )
+    assert len(forecast) == 1
+    assert "does not identify a specific missing input" in forecast[0]
+
+    analogue = availability_details(
+        {"population_total_estimate": None, "housing_units_total_estimate": pd.NA},
+        history,
+        release,
+        "insufficient_current_similarity_features",
+        product="analogue",
+    )
+    assert len(analogue) == 2
+    assert "total population" in analogue[0]
+    assert "total housing units" in analogue[1]
 
 
 def test_missing_profile_and_boundary_keep_historical_evidence_visible(
@@ -558,6 +593,7 @@ def test_missing_profile_and_boundary_keep_historical_evidence_visible(
     assert "no usable boundary for this tract" in text
     assert "could not link a current American Community Survey profile" in text
     assert "What happened afterward" in text
+    assert "21.6% to 21.6%" in text
     captions = "\n".join(item.value for item in app.caption)
     assert "illustrative dollar scale needs a usable median" in captions
     assert "FHFA index is unavailable in 2017" in captions

@@ -7,8 +7,8 @@
 # Model used: GPT-5
 #
 # Additional assistance recorded by the original contributor:
-# OpenAI Copilot in VS Code assisted with code generation and experiment setup. The exact
-# underlying model and parameter settings were not recorded and require contributor confirmation.
+# Copilot in VS Code (GPT-6 Luna, gpt-6-luna) assisted with code generation and experiment setup.
+# Reasoning effort, temperature, and other settings were not recorded.
 
 # COMMAND ----------
 

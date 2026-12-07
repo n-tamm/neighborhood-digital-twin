@@ -2,7 +2,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 
 from __future__ import annotations
 
@@ -513,6 +513,14 @@ def render_analogues(data: NeighborhoodData, horizon_years: int) -> None:
         st.caption("See Overview for the Census profile and any observed price history.")
         return
 
+    matches = data.matches.loc[data.matches["horizon_years"] == horizon_years].copy()
+    trajectories = data.trajectories.loc[data.trajectories["horizon_years"] == horizon_years].copy()
+    observed_endpoints = trajectories.loc[
+        trajectories["trajectory_year_offset"].eq(horizon_years)
+        & trajectories["trajectory_observed"].fillna(False),
+        "trajectory_cumulative_change_pct",
+    ]
+    outcome_percentiles = observed_endpoints.quantile([0.1, 0.5, 0.9])
     summary = selected_summary(data, horizon_years)
     summary_columns = st.columns(4)
     with summary_columns[0]:
@@ -524,15 +532,15 @@ def render_analogues(data: NeighborhoodData, horizon_years: int) -> None:
     with summary_columns[1]:
         metric_card(
             "Median later change",
-            format_percent(summary.get("analogue_median_cumulative_change_pct")),
+            format_percent(outcome_percentiles.loc[0.5]),
             f"Observed over {horizon_years} year{'s' if horizon_years > 1 else ''}",
         )
     with summary_columns[2]:
         outcome_range = (
-            f"{format_percent(summary.get('analogue_outcome_p10_cumulative_change_pct'))} to "
-            f"{format_percent(summary.get('analogue_outcome_p90_cumulative_change_pct'))}"
+            f"{format_percent(outcome_percentiles.loc[0.1])} to "
+            f"{format_percent(outcome_percentiles.loc[0.9])}"
         )
-        metric_card("Historical middle 80%", outcome_range, "Descriptive, not calibrated")
+        metric_card("10th–90th percentile", outcome_range, "Observed match outcomes")
     with summary_columns[3]:
         metric_card(
             "Cross-state matches",
@@ -540,8 +548,6 @@ def render_analogues(data: NeighborhoodData, horizon_years: int) -> None:
             "National comparison space",
         )
 
-    matches = data.matches.loc[data.matches["horizon_years"] == horizon_years].copy()
-    trajectories = data.trajectories.loc[data.trajectories["horizon_years"] == horizon_years].copy()
     map_col, list_col = st.columns([1.55, 1])
     table_event: Any = None
     table = pd.DataFrame()
@@ -822,9 +828,9 @@ def render_data_science_results() -> None:
             "The pipeline combines annual FHFA tract HPI, 2010-2024 ACS five-year releases, and "
             "Census geography. Census redesigned many tracts in 2020, so records on either side "
             "of that change cannot all be treated as the same neighborhood. Analyses crossing "
-            "the redesign use a conservative 59,607-tract stable cohort. Current profiles can "
-            "use the broader 2020 tract universe. This preserves more current coverage without "
-            "inventing historical continuity."
+            "the redesign use a conservative 59,607-tract stable cohort across the 50 states "
+            "and Washington, D.C. Current profiles can use the broader 2020 tract inventory. "
+            "This preserves more current coverage without inventing historical continuity."
         )
         _science_figure(
             "01_tract_vintage_coverage.png",
@@ -951,14 +957,21 @@ def render_data_science_results() -> None:
         )
         _science_figure(
             "07_analogue_outcome_utility.png",
-            "Analogue outcomes beat zero change, but the strongest forecast comparator performs "
-            "better. That result fixes the product role: analogues provide historical evidence, "
-            "not the primary forecast.",
+            "Both supervised models, the two baselines, and the historical analogue estimates "
+            "are scored on the same validation queries. Boosted trees had lower error than "
+            "both analogue estimates at each horizon. State trend had the lowest error on "
+            "these queries at both horizons. The three-year distance-weighted analogue estimate "
+            "outperformed regularized linear regression on the same sample.",
+        )
+        st.caption(
+            "These are historical analogue validation queries, a different sample from the "
+            "later-period forecast evaluation shown in Forecasting."
         )
         _science_figure(
             "08_current_analogue_coverage.png",
             "The approved method returns ten matches for 46,719 of 85,528 current tracts at each "
-            "supported horizon. Every other tract retains an explicit unavailable reason.",
+            "supported horizon. The inventory includes U.S. territories. Every other tract "
+            "retains an explicit unavailable reason.",
         )
 
 
@@ -1137,7 +1150,7 @@ def main() -> None:
             search_text = st.text_input(
                 "Search by county or state (tract ID optional)",
                 value=st.session_state.get("place_search_text", "Autauga"),
-                placeholder="Oakland County or Michigan",
+                placeholder="Kent County or 26081012300",
             )
             submitted = st.form_submit_button("Find neighborhoods", width="stretch")
         if submitted or "place_results" not in st.session_state:

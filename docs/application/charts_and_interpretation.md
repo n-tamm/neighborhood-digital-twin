@@ -74,8 +74,8 @@ by FHFA; it should not be read as a quality score.
 
 ## Observed FHFA HPI history
 
-The line chart uses only observations marked available. Missing annual values are not interpolated
-or filled. HPI is an index of single-family price movement, not a dollar-valued home estimate.
+The line chart uses observations marked available. A missing year leaves a visible break in the
+line, including on the illustrative dollar scale. HPI is an index of single-family price movement.
 Comparing index levels between unrelated tracts is less useful than reading change through time.
 For Connecticut, the application maps current FHFA planning-region tract identifiers through the
 audited bridge before retrieving history for the canonical 2020 tract shown on the map.
@@ -99,6 +99,10 @@ The trajectory aligns the matched tract at year zero and shows observed cumulati
 change afterward. A missing intermediate year remains a visible break. The selected path gives a
 concrete answer to "what happened next in this earlier example?" It is descriptive evidence and
 must not be labeled as the selected tract's predicted path.
+
+The summary cards calculate the median and 10th and 90th percentiles from the observed
+endpoints in percentage units. Linear interpolation puts the median halfway between the two
+middle values when there are ten matches, matching the median line in the report case study.
 
 ## Forecast and calibrated interval
 

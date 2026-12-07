@@ -207,6 +207,11 @@ The live Streamlit application serves current profiles, observed FHFA history, h
 analogues, and both forecast models at one and three years where tract data supports them.
 The local sample runs with one real tract and a small set of historical data.
 
+For the report's user story, enter `26081012300` in the live app, select **Find neighborhoods**,
+then **Open search result**. That opens the Reeds Lake area in Kent County, Michigan, Census
+tract 123. Use **Overview**, **Forecast**, and **Historical Analogues** with the three-year
+horizon to follow the walkthrough. [Report figures and screenshots](reports/FINAL_REPORT_FIGURES.md)
+
 ### Prerequisites
 
 - Git and access to this repository.
@@ -234,7 +239,7 @@ Set-Location neighborhood-digital-twin
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev,app]"
+python -m pip install -e ".[dev,app,local-forecast]"
 python -m ruff check .
 python -m mypy src app/neighborhood_app
 python -m pytest
@@ -248,7 +253,7 @@ cd neighborhood-digital-twin
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev,app]"
+python -m pip install -e ".[dev,app,local-forecast]"
 python -m ruff check .
 python -m mypy src app/neighborhood_app
 python -m pytest
@@ -379,13 +384,16 @@ figures and standup sequence are in the
 [similarity figure guide](reports/SIMILARITY_FIGURES.md). Local figure exports belong in the ignored
 `reports/generated/` directory.
 
+The [final report figure guide](reports/FINAL_REPORT_FIGURES.md) maps each report panel to the
+reproduction command, source build or release, and app screenshot settings.
+
 ### Dependencies
 
 Each environment has its own dependency declaration:
 
 - [pyproject.toml](pyproject.toml) defines the local package, test tools, app dependencies, and
-  the `local-forecast` extra for the exploratory notebook. Use `.[dev,app]` for the full local
-  checks, including app tests.
+  the `local-forecast` extra for the exploratory notebook and report figures. Use
+  `.[dev,app,local-forecast]` to run the same checks as GitHub CI.
 - [databricks.yml](databricks.yml) is authoritative for Databricks serverless job dependencies. It
   pins the job-specific GIS and plotting libraries (`pyshp`, `shapely`, and `matplotlib`), while
   the serverless runtime supplies Spark, Spark ML, MLflow, and its standard data libraries.

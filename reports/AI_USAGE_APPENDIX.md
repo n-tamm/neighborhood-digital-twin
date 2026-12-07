@@ -34,15 +34,15 @@ source materials, and generated results so planned work was not described as com
 
 ## Models and parameter settings
 
-| Provider and interface | Model | Reasoning or effort | Temperature | Repository use | Other selected settings |
-|---|---|---|---|---|---|
-| OpenAI ChatGPT/Codex workspace assistant | GPT-5 | Not exposed in the available session metadata | Not exposed or author-selected | Not specified in this table | No model parameters were exposed or selected by the authors |
-| OpenAI ChatGPT/Codex workspace assistant | GPT-6.2 Sol | Not exposed in the session metadata | Not exposed or author-selected | Repository documentation and docstring review | No additional settings recorded |
-| OpenAI Copilot in VS Code | GPT-6 Luna (`gpt-6-luna`) | Not recorded | Not recorded | Feature-ablation code, forecast horizon/split work, training-fold error diagnostics, production/local scorecard analysis, and MAE notebook charts | Not recorded |
+| Provider and interface | Model | Reasoning or effort | Temperature | Other selected settings |
+|---|---|---|---|---|
+| OpenAI ChatGPT/Codex workspace assistant | GPT-5 | Not exposed in the available session metadata | Not exposed or author-selected | No model parameters were exposed or selected by the authors |
+| OpenAI ChatGPT/Codex workspace assistant, used for the repository documentation and docstring review | GPT-6.2 Sol | Not exposed in the session metadata | Not exposed or author-selected | No additional settings recorded |
+| OpenAI ChatGPT/Codex workspace assistant, used for the report figure reproduction code | GPT-6 | Not exposed in the session metadata | Not exposed or author-selected | No additional settings recorded |
+| Copilot in VS Code, used for feature ablation, forecast horizon and split work, training-fold diagnostics, scorecard analysis, and MAE charts | GPT-6 Luna (`gpt-6-luna`) | Not recorded | Not recorded | Not recorded |
 
-The table reports only information that can be verified. Unknown settings are not inferred. The
-Copilot row must be completed by the contributing author before final submission if that notebook
-remains part of the submitted codebase.
+The Copilot entry uses the contributing author's disclosure in the repository history
+(`e1e0d32`). Settings marked as unrecorded are unknown.
 
 ## How prompts were composed
 

@@ -1,0 +1,358 @@
+{
+  "query_geoid_2020": "26081012300",
+  "serving_release_id": "analogue-20261121T163609734965Z",
+  "horizon_years": 3,
+  "query_longitude": -85.6072695,
+  "query_latitude": 42.950286500000004,
+  "matches": [
+    {
+      "match_rank": 1,
+      "candidate_geoid_2020": "08005005621",
+      "candidate_county_name": "Arapahoe County",
+      "candidate_state_abbreviation": "CO",
+      "candidate_origin_year": 2017,
+      "candidate_target_end_year": 2020,
+      "candidate_longitude": -105.045744,
+      "candidate_latitude": 39.592716499999995
+    },
+    {
+      "match_rank": 2,
+      "candidate_geoid_2020": "08069001113",
+      "candidate_county_name": "Larimer County",
+      "candidate_state_abbreviation": "CO",
+      "candidate_origin_year": 2020,
+      "candidate_target_end_year": 2023,
+      "candidate_longitude": -105.10564,
+      "candidate_latitude": 40.530853
+    },
+    {
+      "match_rank": 3,
+      "candidate_geoid_2020": "41005023001",
+      "candidate_county_name": "Clackamas County",
+      "candidate_state_abbreviation": "OR",
+      "candidate_origin_year": 2018,
+      "candidate_target_end_year": 2021,
+      "candidate_longitude": -122.525117,
+      "candidate_latitude": 45.305101500000006
+    },
+    {
+      "match_rank": 4,
+      "candidate_geoid_2020": "37119003017",
+      "candidate_county_name": "Mecklenburg County",
+      "candidate_state_abbreviation": "NC",
+      "candidate_origin_year": 2016,
+      "candidate_target_end_year": 2019,
+      "candidate_longitude": -80.798002,
+      "candidate_latitude": 35.099202500000004
+    },
+    {
+      "match_rank": 5,
+      "candidate_geoid_2020": "36059410200",
+      "candidate_county_name": "Nassau County",
+      "candidate_state_abbreviation": "NY",
+      "candidate_origin_year": 2018,
+      "candidate_target_end_year": 2021,
+      "candidate_longitude": -73.6671105,
+      "candidate_latitude": 40.6723535
+    },
+    {
+      "match_rank": 6,
+      "candidate_geoid_2020": "47037018700",
+      "candidate_county_name": "Davidson County",
+      "candidate_state_abbreviation": "TN",
+      "candidate_origin_year": 2016,
+      "candidate_target_end_year": 2019,
+      "candidate_longitude": -86.79009450000001,
+      "candidate_latitude": 36.0621215
+    },
+    {
+      "match_rank": 7,
+      "candidate_geoid_2020": "08059012051",
+      "candidate_county_name": "Jefferson County",
+      "candidate_state_abbreviation": "CO",
+      "candidate_origin_year": 2018,
+      "candidate_target_end_year": 2021,
+      "candidate_longitude": -105.063257,
+      "candidate_latitude": 39.587967
+    },
+    {
+      "match_rank": 8,
+      "candidate_geoid_2020": "08059012027",
+      "candidate_county_name": "Jefferson County",
+      "candidate_state_abbreviation": "CO",
+      "candidate_origin_year": 2018,
+      "candidate_target_end_year": 2021,
+      "candidate_longitude": -105.23390950000001,
+      "candidate_latitude": 39.626799500000004
+    },
+    {
+      "match_rank": 9,
+      "candidate_geoid_2020": "06013355302",
+      "candidate_county_name": "Contra Costa County",
+      "candidate_state_abbreviation": "CA",
+      "candidate_origin_year": 2017,
+      "candidate_target_end_year": 2020,
+      "candidate_longitude": -121.9959175,
+      "candidate_latitude": 37.9211355
+    },
+    {
+      "match_rank": 10,
+      "candidate_geoid_2020": "08059009852",
+      "candidate_county_name": "Jefferson County",
+      "candidate_state_abbreviation": "CO",
+      "candidate_origin_year": 2016,
+      "candidate_target_end_year": 2019,
+      "candidate_longitude": -105.156318,
+      "candidate_latitude": 39.786628500000006
+    }
+  ],
+  "trajectories": [
+    {
+      "match_rank": 1,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 1,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 13.138516168466396
+    },
+    {
+      "match_rank": 1,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 8.353465087172918
+    },
+    {
+      "match_rank": 1,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 12.515644555694628
+    },
+    {
+      "match_rank": 2,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 2,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 4.538196487099744
+    },
+    {
+      "match_rank": 2,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 20.668403507297526
+    },
+    {
+      "match_rank": 2,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 45.05420623581811
+    },
+    {
+      "match_rank": 3,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 3,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 2.8699775393062232
+    },
+    {
+      "match_rank": 3,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 6.323933117045177
+    },
+    {
+      "match_rank": 3,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 21.260294484651855
+    },
+    {
+      "match_rank": 4,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 4,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 8.792052382027538
+    },
+    {
+      "match_rank": 4,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 16.084895010160306
+    },
+    {
+      "match_rank": 4,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 18.997516369383604
+    },
+    {
+      "match_rank": 5,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 5,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 4.014441211337427
+    },
+    {
+      "match_rank": 5,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 4.520961310486027
+    },
+    {
+      "match_rank": 5,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 11.318568811294316
+    },
+    {
+      "match_rank": 6,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 6,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 4.275979131823959
+    },
+    {
+      "match_rank": 6,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 9.902398841766292
+    },
+    {
+      "match_rank": 6,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 19.647537505304413
+    },
+    {
+      "match_rank": 7,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 7,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 4.757597684515202
+    },
+    {
+      "match_rank": 7,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 8.250723589001453
+    },
+    {
+      "match_rank": 7,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 22.007959479015927
+    },
+    {
+      "match_rank": 8,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 8,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 6.0113025248382135
+    },
+    {
+      "match_rank": 8,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 9.24938474159147
+    },
+    {
+      "match_rank": 8,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 24.52830188679247
+    },
+    {
+      "match_rank": 9,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 9,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": -5.675532384907667
+    },
+    {
+      "match_rank": 9,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": -4.280286294954494
+    },
+    {
+      "match_rank": 9,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": -6.552973402845286
+    },
+    {
+      "match_rank": 10,
+      "trajectory_year_offset": 0,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 0.0
+    },
+    {
+      "match_rank": 10,
+      "trajectory_year_offset": 1,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 9.593608093349438
+    },
+    {
+      "match_rank": 10,
+      "trajectory_year_offset": 2,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 17.25872276829339
+    },
+    {
+      "match_rank": 10,
+      "trajectory_year_offset": 3,
+      "trajectory_observed": true,
+      "trajectory_cumulative_change_pct": 20.155773984020243
+    }
+  ],
+  "closest_match_gaps": {
+    "Community scale": 0.12167282108216049,
+    "Occupancy and tenure": 0.05838142523135337,
+    "Housing structure": 0.14865466014496298,
+    "Affordability": 0.16929536142258286,
+    "Recent market trajectory": 0.3243701622434511
+  }
+}

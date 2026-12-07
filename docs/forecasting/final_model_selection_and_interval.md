@@ -32,30 +32,31 @@ the state trend into the project's model.
 
 ## Model-specific intervals
 
-Job 504 estimates a 90% split-conformal absolute-residual interval separately for each model and
-horizon:
+Job 504 uses a split-conformal residual rule with a 90% nominal coverage target separately for
+each model and horizon:
 
 1. Fit the frozen model using development-state labels whose endpoints occur before the reserved
    calibration origin.
 2. Score the calibration origin without changing the model or its parameters.
-3. Calculate the finite-sample-corrected 90th percentile of absolute calibration residuals for
-   that model and horizon.
-4. Add and subtract the radius from later-period and current predictions.
+3. Estimate the finite-sample-corrected 90th percentile of absolute calibration residuals for
+   that model and horizon using Spark's approximate percentile.
+4. Refit the fixed specification before later evaluation and current scoring using the eligible
+   outcomes available at each origin. Add and subtract the calibration radius from those
+   predictions.
 5. Measure empirical coverage and interval width overall and across the declared evaluation
    slices.
 
-The interval uses held-out residuals rather than training error and does not assume normally
-distributed residuals. Its main limitation is temporal: each horizon has many tracts but only one
-independent calibration origin. It is therefore a calibrated uncertainty range, not a guarantee
-or a complete probability distribution.
+The interval uses held-out absolute residuals and requires no normal-error model. Each horizon
+has many tracts from one calibration origin. The refitted models and changing market conditions
+make the later-period coverage an empirical check against the 90% target.
 
 ## Later-period evaluation and warnings
 
 MAE, RMSE, signed error, 90th-percentile absolute error, interval coverage, and interval width are
 calculated for each of the four model-horizon combinations. Zero-change and state-trend errors are
 retained beside them as benchmarks. The threshold record flags whether a result has at least
-1,000 observations, MAE no worse than zero change, and coverage within ten percentage points of
-the 90% target.
+1,000 observations, MAE no worse than zero change, and coverage at or above 80%. That floor
+is ten percentage points below the 90% target.
 
 Missing a threshold creates an application warning; it does not delete the forecast or promote a
 baseline. The app publishes both supervised model outputs for every model-ready tract at both

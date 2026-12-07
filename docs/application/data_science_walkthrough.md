@@ -26,8 +26,8 @@ This section establishes the geographic limitation before any performance result
 Source lineage:
 
 - figure source: `06_tract_vintage_coverage.png`;
-- accepted EDA build: `20261101T144931442020Z`;
-- generating workflow: `400 Exploration | Visual EDA and Figures`.
+- accepted EDA build: `20261119T173921495940Z`;
+- generating workflow: `401 Analysis | Visual EDA`.
 
 ### Forecasting
 
@@ -69,31 +69,44 @@ then later-outcome utility and current coverage. Its four figures are:
 The text states that weighted standardized distance retrieves ten distinct earlier tracts from a
 time-safe candidate pool. Weighted matching is the application default because it was more
 interpretable and had lower validation error than PCA. Bounded weight changes retained most
-matches, while removal of a feature family is treated as a different model question. Analogue
-outcomes beat zero change but not the strongest forecast comparator, so the product uses them as
-historical evidence rather than its primary forecast. The approved serving release covers 46,719
-of 85,528 current tracts at each supported horizon.
+matches, while removing an entire feature family changes what the model considers similar.
+The outcome figure compares both analogue estimates, both supervised forecasts, and the two
+baselines on identical historical validation cases. State trend has the lowest error, and the
+boosted trees also beat both analogue estimates at each horizon. The three-year distance-weighted
+estimate beats linear regression in this sample. The later-period forecast comparison in the
+Forecasting tab uses different cases. The approved serving release covers 46,719 of 85,528
+current tracts at each supported horizon.
 
 Source lineage:
 
-- accepted figure build: `20261121T204510966976Z`;
+- accepted figure build: `20261129T153738278635Z`;
 - generating workflow: `800 Presentation | Similarity Communication Figures`;
 - audit run: `d4957281b60a407a9dc0b1a84d7c9e57`;
-- selection run: `9da77fab59bd41d8b8b602493131a890`;
+- selection run: `dfb9b995774247948948882798e37e0c`;
+- forecast validation run: `f51ad8ff85c44fe5bbd665b20520f6e4`;
 - exact-tree run: `344fbe71819f4a779b36701a5fdaf7b8`;
 - serving release: `analogue-20261121T163609734965Z`.
 
 ## Asset and refresh rule
 
-The deployed copies and reviewed validation extract live in `app/assets/data_science/`. Figures
-are not manually redrawn or edited.
+The deployed copies and reviewed validation extract live in `app/assets/data_science/`. These
+files are part of the Databricks App snapshot. Deploying the app starts that snapshot and leaves
+evaluation and figure generation to their respective jobs.
+
+The earlier analogue chart carried forward a job-602 comparison that omitted the boosted trees.
+The refreshed job requires both supervised models. Job 800 also checks that their validation
+run matches the one recorded with the finalized specifications before producing figures.
+
 When an accepted upstream figure build changes:
 
 1. rerun and validate the appropriate Databricks figure workflow;
 2. visually inspect the governed output;
 3. replace only the corresponding application asset with the accepted file;
-4. update the build and run IDs in this document and the on-page commentary if conclusions
-   changed; and
-5. rerun application tests and perform a live visual review.
+4. update the build and run IDs in this document, the report evidence, and the on-page commentary
+   if the findings changed; and
+5. rerun the application tests, compare the packaged files against their accepted sources, and
+   check the active deployment's immutable snapshot after release.
 
-Keeping explicit build IDs prevents the app from mixing a new written claim with an older image.
+For the layout-adjusted interval chart, compare the four displayed values and the hatch against
+the forecast evaluation records. Check the report's embedded figures and tables against the
+same evidence before export.

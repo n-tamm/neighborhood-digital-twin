@@ -29,6 +29,7 @@ ANALOGUE_SELECTION_SCORECARD_TABLE = "historical_analogue_selection_scorecard"
 ANALOGUE_SELECTION_COVERAGE_TABLE = "historical_analogue_selection_coverage"
 
 DEFAULT_SELECTION_QUERIES_PER_GROUP = 5
+DEFAULT_SELECTION_COMPARATOR_MODELS = (*DEFAULT_COMPARATOR_MODELS, "gradient_boosted_trees")
 
 REQUIRED_SELECTION_COVERAGE_COLUMNS = (
     "query_housing_composition_band",
@@ -162,7 +163,7 @@ def eligible_selection_queries(
     forecast_predictions: Any,
     *,
     horizons: tuple[int, ...] = DEFAULT_HORIZONS,
-    comparator_models: tuple[str, ...] = DEFAULT_COMPARATOR_MODELS,
+    comparator_models: tuple[str, ...] = DEFAULT_SELECTION_COMPARATOR_MODELS,
 ) -> Any:
     """Return validation queries eligible for identical analogue and forecast evaluation."""
 
@@ -371,7 +372,7 @@ def build_analogue_selection_run(
     queries_per_group: int = DEFAULT_SELECTION_QUERIES_PER_GROUP,
     top_k: int = 10,
     pca_components: int = DEFAULT_PCA_COMPONENTS,
-    comparator_models: tuple[str, ...] = DEFAULT_COMPARATOR_MODELS,
+    comparator_models: tuple[str, ...] = DEFAULT_SELECTION_COMPARATOR_MODELS,
     run_id: str | None = None,
     built_at_utc: str | None = None,
 ) -> AnalogueSelectionRun:

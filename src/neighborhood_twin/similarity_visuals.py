@@ -3,7 +3,7 @@ AI Assistance:
 OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 and code methodological brainstorming. All final modeling, implementation,
 validation, commentary, and interpretation were performed and verified by the authors.
-Model used: GPT-5
+Model used: GPT-5 and GPT-6
 
 Governed contracts for the similarity communication figure set.
 """
@@ -14,7 +14,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 SIMILARITY_FIGURE_COUNT = 5
-DEFAULT_CASE_QUERY_GEOID = "26125144200"
+DEFAULT_CASE_QUERY_GEOID = "26081012300"
 DEFAULT_CASE_HORIZON_YEARS = 3
 DEFAULT_CASE_TOP_K = 10
 
@@ -51,8 +51,8 @@ SIMILARITY_FIGURE_SPECS = (
     SimilarityFigureSpec(
         3,
         "analogue_outcome_utility",
-        "Historical analogues add context but not the strongest point forecast",
-        "Compares analogue later-outcome error with transparent forecast comparators.",
+        "Forecast and historical analogue error on the same queries",
+        "Compares analogue, supervised forecast, and baseline errors on shared validation queries.",
     ),
     SimilarityFigureSpec(
         4,
@@ -62,7 +62,7 @@ SIMILARITY_FIGURE_SPECS = (
     ),
     SimilarityFigureSpec(
         5,
-        "oakland_county_case_study",
+        "neighborhood_case_study",
         "One current Michigan neighborhood and its historical analogues",
         "Locates the matches, explains the closest result, and shows observed later paths.",
     ),
@@ -73,6 +73,8 @@ REQUIRED_SELECTION_METHODS = frozenset(
         "zero_change",
         "state_current_trend",
         "regularized_linear",
+        "gradient_boosted_trees",
+        "analogue_median_weighted_standardized",
         "analogue_inverse_distance_weighted_standardized",
         "analogue_inverse_distance_pca",
     }
@@ -175,6 +177,7 @@ def validate_figure_manifest_records(
         "similarity_figure_build_id",
         "source_analogue_audit_run_id",
         "source_analogue_selection_run_id",
+        "source_forecast_validation_run_id",
         "source_analogue_tree_run_id",
         "source_serving_release_id",
     )

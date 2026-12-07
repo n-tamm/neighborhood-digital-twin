@@ -47,6 +47,7 @@ from neighborhood_twin.analogue_selection import (
     ANALOGUE_SELECTION_PREDICTION_TABLE,
     ANALOGUE_SELECTION_SCORECARD_TABLE,
     ANALOGUE_SELECTION_SUMMARY_TABLE,
+    DEFAULT_SELECTION_COMPARATOR_MODELS,
     DEFAULT_SELECTION_QUERIES_PER_GROUP,
     REQUIRED_SELECTION_COVERAGE_COLUMNS,
     build_analogue_selection_run,
@@ -55,7 +56,6 @@ from neighborhood_twin.analogue_selection import (
 )
 from neighborhood_twin.data.databricks import qualified_name
 from neighborhood_twin.historical_analogues import (
-    DEFAULT_COMPARATOR_MODELS,
     DEFAULT_HORIZONS,
     DEFAULT_PCA_COMPONENTS,
 )
@@ -91,7 +91,7 @@ dbutils.widgets.text("top_k", "10", "Distinct historical communities per represe
 dbutils.widgets.text("pca_components", str(DEFAULT_PCA_COMPONENTS), "PCA component count")
 dbutils.widgets.text(
     "comparator_models",
-    ",".join(DEFAULT_COMPARATOR_MODELS),
+    ",".join(DEFAULT_SELECTION_COMPARATOR_MODELS),
     "Forecast comparators",
 )
 dbutils.widgets.text(
@@ -142,7 +142,23 @@ experiment_path = dbutils.widgets.get("mlflow_experiment").strip()
 panel = spark.table(qualified_name(catalog, gold_schema, modeling_panel_table))
 forecast_predictions = spark.table(
     qualified_name(catalog, model_schema, forecast_prediction_table)
+).where(
+    (functions.col("temporal_role") == "validation")
+    & functions.col("horizon_years").isin(*horizons)
+    & functions.col("model_name").isin(*comparator_models)
 )
+missing_comparators = set(DEFAULT_SELECTION_COMPARATOR_MODELS) - set(comparator_models)
+if missing_comparators:
+    raise ValueError(f"Expanded evaluation is missing comparators: {sorted(missing_comparators)}")
+if len(comparator_models) != len(set(comparator_models)):
+    raise ValueError("Expanded evaluation comparator names must be unique")
+source_runs = [
+    row["forecast_run_id"]
+    for row in forecast_predictions.select("forecast_run_id").distinct().collect()
+]
+if len(source_runs) != 1 or not source_runs[0]:
+    raise RuntimeError("Expanded evaluation requires one current forecast validation run")
+source_forecast_validation_run_id = source_runs[0]
 
 # COMMAND ----------
 
@@ -208,9 +224,15 @@ def validate_outputs(result, eligible_queries, selected_queries) -> None:
     expected_prediction_methods = 4 + len(comparator_models)
     prediction_groups = predictions.groupBy(
         "query_geoid_2020", "query_origin_year", "horizon_years"
-    ).agg(functions.countDistinct("prediction_method").alias("method_count"))
+    ).agg(
+        functions.countDistinct("prediction_method").alias("method_count"),
+        functions.count("*").alias("row_count"),
+        functions.count("prediction_cumulative_log_change").alias("prediction_count"),
+    )
     if prediction_groups.where(
-        functions.col("method_count") != expected_prediction_methods
+        (functions.col("method_count") != expected_prediction_methods)
+        | (functions.col("row_count") != expected_prediction_methods)
+        | (functions.col("prediction_count") != expected_prediction_methods)
     ).limit(1).count():
         raise RuntimeError("Expanded queries do not share the complete prediction-method set")
 
@@ -263,6 +285,7 @@ with mlflow.start_run(run_name="expanded-historical-analogue-selection") as acti
             "top_k": top_k,
             "pca_components": pca_components,
             "comparator_models": ",".join(comparator_models),
+            "source_forecast_validation_run_id": source_forecast_validation_run_id,
             "candidate_time_rule": "candidate_target_end_year<=query_origin_year",
             "candidate_geography_rule": "geographic_development_only",
             "same_tract_exclusion": "true",
@@ -323,7 +346,10 @@ outputs = (
 )
 for frame, table_name in outputs:
     (
-        frame.write.format("delta")
+        frame.withColumn(
+            "source_forecast_validation_run_id", functions.lit(source_forecast_validation_run_id)
+        )
+        .write.format("delta")
         .mode("overwrite")
         .option("overwriteSchema", "true")
         .saveAsTable(table_name)

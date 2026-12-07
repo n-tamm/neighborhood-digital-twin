@@ -2,7 +2,7 @@
 # OpenAI ChatGPT was used for code debugging, code generation, code/repo organization,
 # and code methodological brainstorming. All final modeling, implementation,
 # validation, commentary, and interpretation were performed and verified by the authors.
-# Model used: GPT-5
+# Model used: GPT-5 and GPT-6
 
 bundle:
   name: neighborhood-digital-twin
@@ -947,7 +947,7 @@ resources:
               queries_per_group: "5"
               top_k: "10"
               pca_components: "6"
-              comparator_models: zero_change,state_current_trend,regularized_linear
+              comparator_models: zero_change,state_current_trend,regularized_linear,gradient_boosted_trees
               mlflow_experiment: ${var.analogue_selection_mlflow_experiment}
     current_analogue_retrieval:
       name: Neighborhood Digital Twin | 503 Modeling | Current Analogue Retrieval
@@ -1153,6 +1153,7 @@ resources:
             base_parameters:
               catalog: ${var.catalog}
               silver_schema: ${var.silver_schema}
+              model_schema: ${var.model_schema}
               evaluation_schema: ${var.evaluation_schema}
               serving_schema: ${var.serving_schema}
               stability_table: historical_analogue_stability_summary
@@ -1166,7 +1167,7 @@ resources:
               geometry_table: ${var.tract_display_geometry_table}
               figure_volume: ${var.similarity_figure_volume}
               figure_manifest_table: ${var.similarity_figure_manifest_table}
-              case_query_geoid: "26125144200"
+              case_query_geoid: "26081012300"
               case_horizon_years: "3"
               case_top_k: "10"
           environment_key: similarity_figures

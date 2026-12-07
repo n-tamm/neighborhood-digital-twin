@@ -303,18 +303,25 @@ The current corrected-lineage release is `analogue-20261121T163609734965Z`. It r
 five table counts and eligibility population while pointing to model-readiness build
 `20261119T161033445114Z` and exact-tree run `344fbe71819f4a779b36701a5fdaf7b8`.
 
+Job 602 scores both supervised forecast models and the zero-change and state-trend baselines
+on the exact same validation queries as the historical analogue estimates. After changing the
+forecast validation run, refresh job 602 and complete any forecast finalization refresh before
+running job 800. The presentation job checks the comparator source run against the finalized
+forecast models' development lineage.
+
 Job 800 reads the approved job-601 stability evidence, job-602 selection scorecard, job-604 scale
 measurements, and latest complete schema-1.1 job-700 release. It publishes five PNGs and one
 current manifest in `neighborhood_twin_evaluation`. The figures explain method flow, stability and
 representation selection, later-outcome utility, current availability, and one declared Michigan
-case. It does not fit preprocessing, change feature weights, retrieve matches, or open locked
+case. The default case is Reeds Lake, Kent County tract 123 (`26081012300`), at three years.
+It does not fit preprocessing, change feature weights, retrieve matches, or open locked
 tests. Run it after a relevant upstream analytical change or a reviewed visual-design change, then
 run job 900 so the manifest receives its table and column metadata.
 
-The current reviewed job-800 run is `887982270644008`. It completed in 61 seconds and published
-build `20261121T204510966976Z` with five manifest rows. Job 900 run `477954237899280` then
-reapplied metadata. The current build and its source lineage are documented in
-`reports/SIMILARITY_FIGURES.md`.
+The November 29 reviewed run `1119453252796932` published build `20261129T153738278635Z` with
+five manifest rows and an Oakland County case. After deploying the updated job, run 800
+and then 900 to publish the Reeds Lake case. The report's [Reeds Lake figure](../reports/FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure)
+is reproducible from its saved extract.
 
 ### Reproduce the frozen forecast outputs
 

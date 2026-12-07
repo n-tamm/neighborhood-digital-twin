@@ -1,0 +1,8 @@
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":1,"temporal_role":"training","origins":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],"endpoints":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":1,"temporal_role":"validation","origins":[2021,2022],"endpoints":[2022,2023]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":1,"temporal_role":"calibration","origins":[2023],"endpoints":[2024]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":1,"temporal_role":"locked_temporal_test","origins":[2024],"endpoints":[2025]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":3,"temporal_role":"training","origins":[2011,2012,2013,2014,2015,2016],"endpoints":[2014,2015,2016,2017,2018,2019]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":3,"temporal_role":"validation","origins":[2017,2018],"endpoints":[2020,2021]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":3,"temporal_role":"calibration","origins":[2019],"endpoints":[2022]}
+{"model_readiness_build_id":"20261119T161033445114Z","horizon_years":3,"temporal_role":"locked_temporal_test","origins":[2022],"endpoints":[2025]}

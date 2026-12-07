@@ -64,6 +64,9 @@ The default is `sample` mode. It loads one real public-data tract and one real h
 the interface can be developed without credentials. The banner and explanatory text identify the
 fixture as reduced; it must not be used to make national coverage or performance claims.
 
+In the live app, search for `26081012300` and open the result to follow the Reeds Lake user
+story in Kent County, Michigan, Census tract 123. [Report walkthrough](../reports/FINAL_REPORT_FIGURES.md#capture-the-reeds-lake-app-screens)
+
 Run the focused app checks with:
 
 ```powershell

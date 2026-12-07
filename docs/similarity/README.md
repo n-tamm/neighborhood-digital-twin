@@ -232,7 +232,7 @@ period.
 ## Visual evidence status
 
 Job 800 now publishes a reviewed five-figure communication package from the governed audit,
-selection, exact-retrieval, and serving outputs. The current build `20261121T204510966976Z`
+selection, exact-retrieval, and serving outputs. The current build `20261129T153738278635Z`
 contains:
 
 1. the complete method workflow;
@@ -242,12 +242,10 @@ contains:
 5. an Oakland County, Michigan case combining a map, feature-family gaps, and observed later
    trajectories.
 
-The companion Databricks notebook presents the same evidence in a standup-ready sequence without
-retraining or reimplementing retrieval. The example was selected through a declared completeness
-and geographic-diversity rule rather than its later outcome. Full-resolution review caught and
-corrected two layout issues before the accepted build was documented. The early
-`06_similarity_representation_diagnostics.png` remains useful development evidence, but it is no
-longer the main similarity story.
+The final report and companion Databricks walkthrough use the Reeds Lake area in Kent County,
+Michigan, tract 123. The walkthrough shows the case image when its tract and horizon match
+the selection. If the published image is from the Oakland build, the notebook shows the
+Reeds Lake match and trajectory tables. [Reeds Lake figure](../../reports/FINAL_REPORT_FIGURES.md#rebuild-the-reeds-lake-analogue-figure)
 
 This build uses the corrected model-readiness lineage. The historical method, current-year lookup
 contract, exact indexed retrieval, national serving release, explanations, annual paths, visual

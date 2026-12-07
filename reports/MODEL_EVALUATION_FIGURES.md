@@ -28,6 +28,10 @@ The corrected build completed on November 22, 2026:
 - **Reviewed application copies:** `app/assets/data_science/02_forecast_validation_vs_locked_mae.png`,
   `03_forecast_interval_coverage.png`, and `04_forecast_observed_vs_predicted.png`
 
+The coverage panel uses the same plotting function in job 606 and in the
+[local report figure command](FINAL_REPORT_FIGURES.md#rebuild-the-interval-coverage-chart).
+The checked-in app version uses the four sample rows from the finalization run above.
+
 The previous build `forecast-final-20261119T173650231784Z` is superseded because it treated the
 three-year state-trend baseline as the project model.
 

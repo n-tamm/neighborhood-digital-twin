@@ -10,9 +10,11 @@
   the same expanded query rows.
 
 The analogue methods are the median and inverse-distance outcome under weighted-standardized and
-PCA retrieval. Forecast comparators are zero change, current state trend, and regularized linear.
+PCA retrieval. The supervised comparators are regularized linear regression and gradient-boosted
+trees. State trend and zero change are the baselines. The forecast validation run ID identifies
+the source of those four comparators.
 The table also retains the descriptive 10th-to-90th percentile analogue outcome range plus the
 query housing-composition, community-size, and ACS-uncertainty bands used for subgroup review.
 
-The validated table contains 1,246 rows: seven methods for each of the 178 query tract-years. The
+The table contains 1,424 rows, eight methods for each of the 178 evaluated query tract-years. The
 analogue range is historical variation, not a calibrated forecast interval.
