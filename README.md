@@ -279,10 +279,16 @@ with:
 python -m pytest tests/unit/test_app_data.py tests/unit/test_app_presentation.py
 ```
 
-### 3. Authenticate and deploy Databricks jobs and the application
+### 3. Open the existing Databricks app or update it as a maintainer
 
-The bundle deploys source files and job definitions from the local Git checkout. Do not create a
-second repository clone inside the Databricks workspace.
+**Reviewers.** Open the [existing Databricks app](https://neighborhood-intelligence-3866391918408215.aws.databricksapps.com)
+with the account that has app access. For national jobs or tables, ask the maintainer for access
+to the existing workspace and job links. Step 2 provides a local sample for a credential-free review.
+
+**Maintainers.** Run bundle commands from the local Git checkout using the account that owns
+the existing deployment. The bundle stores the state for the team target under each authenticated
+user’s workspace folder. A deployment under another account can create duplicate jobs that
+write to the same catalog tables. [Bundle ownership and run order](docs/PIPELINE_RUN_ORDER.md#bundle-ownership-and-duplicate-job-audit)
 
 Authenticate once with an OAuth profile named `neighborhood-twin`, then confirm the active user:
 
@@ -292,11 +298,17 @@ databricks auth login --host https://<your-workspace-host> --profile neighborhoo
 databricks current-user me --profile neighborhood-twin
 ```
 
-Before running project code, validate and deploy the checked-out branch to the shared `team`
-target:
+Before updating the existing deployment, validate the bundle and inspect the summary for the `team`
+target.
 
 ```powershell
 databricks bundle validate --profile neighborhood-twin -t team
+databricks bundle summary --profile neighborhood-twin -t team
+```
+
+Confirm that the summary shows the expected deployment path and job links before deploying.
+
+```powershell
 databricks bundle deploy --profile neighborhood-twin -t team
 ```
 
