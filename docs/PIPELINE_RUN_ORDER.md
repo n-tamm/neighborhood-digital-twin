@@ -10,12 +10,12 @@ operational question: **what should run, in what order, and when should it not r
 Every bundle job has a sortable display name and four tags:
 
 - `project=neighborhood-digital-twin` keeps the project jobs filterable;
-- `pipeline_group` is `setup`, `bronze`, `silver`, `gold`, `analysis`, `modeling`, `evaluation`,
+- `pipeline_group` is `setup`, `operations`, `bronze`, `silver`, `gold`, `analysis`, `modeling`, `evaluation`,
   `serving`, `presentation`, or `metadata`;
 - `run_order` matches the number in the display name; and
 - `lifecycle` distinguishes one-time, refresh, optional, downstream, and diagnostic jobs.
 
-The display names sort as `000 Setup`, `100-104 Bronze`, `200-205 Silver`, `300-302 Gold`,
+The display names sort as `000 Setup`, `001 Operations`, `100-104 Bronze`, `200-205 Silver`, `300-302 Gold`,
 `400-401 Analysis`, `500-504 Modeling`, `600-606 Evaluation`, `700-701 Serving`, `800 Presentation`,
 and `900 Metadata`.
 Jobs increment
@@ -33,6 +33,7 @@ The bundle job keys remain stable even if a display label is clarified later.
 | Order | Group | Bundle job key | Run when | Main prerequisite or caution |
 |---:|---|---|---|---|
 | 000 | Setup | `organize_project_schemas` | Once for a new or legacy workspace | Safe to rerun, but not part of routine refreshes |
+| 001 | Operations | `temporary_app_availability` | Hourly during the review window when enabled | Uses the app API only and pauses its schedule at expiry |
 | 100 | Bronze | `core_source_ingestion` | Initial setup or a reviewed core-source refresh | Ingests FHFA, core Census files, and the pilot ACS release, then profiles bronze |
 | 101 | Bronze | `historical_acs_ingestion` | Optional bounded ACS batch | Uses configured years, states, and request limit; not a routine prerequisite now |
 | 102 | Bronze | `pilot_annual_acs_ingestion` | Initial pilot reconstruction only | The national panel is already complete |
@@ -154,6 +155,30 @@ the existing canonical jobs are first bound into the new bundle state. A future 
 4. deploy and verify that the job IDs did not change;
 5. run a read-only smoke check before allowing shared-table writes; and
 6. remove the obsolete user-scoped deployment only after the bound deployment is validated.
+
+## Temporary app availability
+
+Job 001 is independent of the data pipeline. It checks the status of
+`neighborhood-intelligence` on the hour and starts its last deployment if compute is stopped.
+A running app is left alone. A crashed app or a rejected start needs investigation in the app
+and job logs. The task uses the job identity's Databricks credentials and touches no data tables.
+It uses Standard serverless mode, so compute startup can add a few minutes to an hourly check.
+
+Deploy only this resource from the canonical maintainer profile. The bundle defaults to a paused
+schedule to avoid a second active monitor. Run it once to check app access, then unpause the trigger
+on that copy in **Jobs & Pipelines**. The run identity needs permission to start the app and
+manage this job.
+
+```powershell
+databricks bundle deploy --select jobs.temporary_app_availability -t team --profile neighborhood-twin
+databricks bundle run temporary_app_availability -t team --profile neighborhood-twin
+```
+
+At or after `expires_at_utc` (January 12, 2027 at 7 p.m. Eastern), the next run pauses the trigger.
+To stop the checks early, pause the job's scheduled trigger in the workspace. To extend the
+review window, update the expiry and resume the trigger on the canonical copy. A successful
+check reports the Databricks app status or submits a start request. Confirm the deployed app
+loads in a browser if investigating a user-facing error.
 
 ## Current normal workflow
 
