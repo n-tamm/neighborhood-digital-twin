@@ -80,7 +80,9 @@ The implemented pipeline uses the current FHFA tract CSV, the 2020 national trac
 boundary ZIP, the national 2010-to-2020 tract relationship file, state-by-state ACS five-year API
 responses, and the official 2020 and 2024 Connecticut TIGER/Line tract archives. The source
 definitions and exact endpoints live in `src/neighborhood_twin/data/` so a changed publisher URL
-fails visibly instead of being hidden in a notebook.
+fails visibly instead of being hidden in a notebook. See the copyright and trademark section of
+the [FHFA website policy](https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy)
+for the agency’s reuse and attribution terms.
 
 The initial ACS request is deliberately focused. It retrieves estimates and margins of error for:
 
