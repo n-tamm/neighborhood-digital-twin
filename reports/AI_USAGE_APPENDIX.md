@@ -36,13 +36,13 @@ source materials, and generated results so planned work was not described as com
 
 | Provider and interface | Model | Reasoning or effort | Temperature | Other selected settings |
 |---|---|---|---|---|
-| OpenAI ChatGPT/Codex workspace assistant | GPT-5 | Not exposed in the available session metadata | Not exposed or author-selected | No model parameters were exposed or selected by the authors |
-| OpenAI ChatGPT/Codex workspace assistant, used for the repository documentation and docstring review | GPT-6.2 Sol | Not exposed in the session metadata | Not exposed or author-selected | No additional settings recorded |
-| OpenAI ChatGPT/Codex workspace assistant, used for the report figure reproduction code | GPT-6 | Not exposed in the session metadata | Not exposed or author-selected | No additional settings recorded |
-| Copilot in VS Code, used for feature ablation, forecast horizon and split work, training-fold diagnostics, scorecard analysis, and MAE charts | GPT-6 Luna (`gpt-6-luna`) | Not recorded | Not recorded | Not recorded |
+| OpenAI ChatGPT/Codex workspace assistant | GPT-5 | High | Not exposed | No additional settings recorded |
+| OpenAI ChatGPT/Codex workspace assistant, used for the repository documentation and docstring review | GPT-6.2 Sol | High | Not exposed | No additional settings recorded |
+| OpenAI ChatGPT/Codex workspace assistant, used for the report figure reproduction code | GPT-6 | High | Not exposed | No additional settings recorded |
+| Copilot in VS Code, used for feature ablation, forecast horizon and split work, training-fold diagnostics, scorecard analysis, and MAE charts | GPT-6 Luna (`gpt-6-luna`) | Standard | Not exposed | No additional settings recorded |
 
-The Copilot entry uses the contributing author's disclosure in the repository history
-(`e1e0d32`). Settings marked as unrecorded are unknown.
+Reasoning settings follow the team's final report. The Copilot model label also appears in
+the contributing author's repository disclosure (`e1e0d32`).
 
 ## How prompts were composed
 
