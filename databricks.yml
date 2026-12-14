@@ -274,6 +274,32 @@ resources:
             securable_full_name: ${var.catalog}.${var.serving_schema}.serving_forecast_availability_current
             permission: SELECT
   jobs:
+    temporary_app_availability:
+      name: Neighborhood Digital Twin | 001 Operations | Temporary App Availability
+      description: Checks the deployed Databricks app hourly and starts it when stopped.
+      tags:
+        project: neighborhood-digital-twin
+        pipeline_group: operations
+        run_order: "001"
+        lifecycle: temporary
+      max_concurrent_runs: 1
+      timeout_seconds: 600
+      performance_target: STANDARD
+      schedule:
+        quartz_cron_expression: "0 0 * * * ?"
+        timezone_id: UTC
+        pause_status: PAUSED
+      parameters:
+        - name: expires_at_utc
+          default: "2027-01-13T00:00:00Z"
+      tasks:
+        - task_key: check_app
+          max_retries: 0
+          notebook_task:
+            notebook_path: ./notebooks/01_feasibility/05_check_app_availability.py
+            base_parameters:
+              app_name: neighborhood-intelligence
+              job_id: "{{job.id}}"
     organize_project_schemas:
       name: Neighborhood Digital Twin | 000 Setup | Organize Project Schemas
       description: Creates layer schemas and safely seeds them from the prior shared schema.
