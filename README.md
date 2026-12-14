@@ -13,6 +13,9 @@ retrieval. The application is where those pieces come together in a form people 
 [Reproduce results in Databricks](#4-reproduce-the-current-eda-model-results-and-figures) ·
 [Find the public data](DATA_SOURCES.md) · [Browse the documentation](docs/README.md)
 
+[Read the final report](reports/neighborhood-digital-twin-final-report.pdf) ·
+[View the project poster](reports/neighborhood-digital-twin-poster.pdf)
+
 > **Project status:** Shared Databricks pipelines populate separate bronze, silver, gold, model,
 > evaluation, serving, and quality schemas. The data covers national FHFA tract HPI through 2025,
 > 2010-2024 ACS history for the 50 states and Washington, D.C., governed Census geography, and
@@ -20,8 +23,7 @@ retrieval. The application is where those pieces come together in a form people 
 > historical analogues, and regularized-linear and gradient-boosted-tree forecast workflows at
 > one and three years with model-specific calibrated intervals. Simple trends remain evaluation
 > baselines rather than replacing either supervised model. Similarity uses weighted standardized matching with ten
-> distinct historical communities and exact KD-tree batch retrieval. Current work is application
-> review and report integration.
+> distinct historical communities and exact KD-tree batch retrieval.
 
 ## What the implemented product does
 

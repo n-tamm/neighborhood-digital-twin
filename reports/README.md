@@ -1,7 +1,8 @@
 # Reports
 
-This folder currently holds the figure guides and AI usage appendix. The guides connect reviewed
-figures to the code and Databricks runs that generated them.
+The [final report](neighborhood-digital-twin-final-report.pdf) and
+[project poster](neighborhood-digital-twin-poster.pdf) summarize the capstone methods and findings.
+The figure guides connect reviewed figures to the code and Databricks runs that generated them.
 
 Start with the [final report figure guide](FINAL_REPORT_FIGURES.md) to rebuild the figures
 used in the submission, reproduce the Reeds Lake case, or capture a fresh app screenshot.
